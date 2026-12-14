@@ -28,7 +28,7 @@ The archive includes the research preprint, the Lean 4.19.0 formalization, pinne
 
 This [release](https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.1) revises the preprint and documentation. The Lean sources, dependency lock and tests match the [archived v1.0.0 revision](https://archive.softwareheritage.org/swh:1:rev:cf9c1ea1e424be9c3869261522ba82aa4d72db82). [REPLAY.txt](REPLAY.txt) records the original clean build. See [README.md](README.md) for the verification commands and [Audit.lean](Audit.lean) for the declarations checked.
 
-The DOI identifies the software archive. [BibTeX](CITATION.bib) provides separate entries for the [preprint](paper.pdf) and [formalization](CITATION.cff). The [license notice](LICENSE) distinguishes software under MIT from the text under CC BY 4.0.
+The DOI identifies the v1.0.1 software archive, including its [original preprint](https://github.com/khanukov/mcsp-adaptive-splicing/blob/v1.0.1/paper.pdf). The [revised preprint](paper.pdf) in the main branch is version 1.0.2 and has not been peer reviewed. [BibTeX](CITATION.bib) provides separate entries for the manuscript and [formalization](CITATION.cff). The [license notice](LICENSE) distinguishes software under MIT from the text under CC BY 4.0.
 
 ## Acknowledgments
 

@@ -1,0 +1,37 @@
+name: Verify Lean proof
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit axioms and run regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install the toolchain pinned in lean-toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Fetch the required mathlib cache
+        run: bash cache.sh
+      - name: Verify the proof, dependency reports, checksums and tests
+        run: bash verify.sh
+      - name: Check that the build preserved tracked files
+        run: git diff --exit-code HEAD

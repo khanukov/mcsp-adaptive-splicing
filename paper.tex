@@ -3,7 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
-\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov},pdfsubject={Research preprint, version 1.0.1, CC BY 4.0},pdfkeywords={MCSP, circuit complexity, one-work-tape machines, Lean 4}}
+\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov},pdfsubject={Research preprint, version 1.0.2, CC BY 4.0},pdfkeywords={MCSP, circuit complexity, one-work-tape machines, Lean 4}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\F}{\mathbb F}
@@ -19,7 +19,8 @@
 \begin{center}
 {\LARGE\bfseries Adaptive splicing and one-work-tape\\[4pt] time lower bounds for MCSP}\\[12pt]
 {\large Dmitry Khanukov}\\[4pt]
-Preprint \quad Version 1.0.1 \quad 14 December 2026\\[4pt]
+Preprint \quad Version 1.0.2 \quad 14 December 2026\\[2pt]
+{\small\itshape This preprint has not been peer reviewed.}\\[4pt]
 {\small \copyright\ 2026 Dmitry Khanukov \quad
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
 \quad \href{https://github.com/khanukov/mcsp-adaptive-splicing}{Lean 4 proof (MIT)}}
@@ -52,7 +53,7 @@ For a fixed machine recognizing the language, in binary order, this gives
  \Omega(Nn^5\log n) & S=n^7 .
 \end{array}
 \]
-The machine receives the table alone. Thresholds are fixed at each length. No bound on rejecting paths is assumed. The results concern exact acceptance, including deterministic machines, and make no bounded-error claim.
+The machine receives the table alone. Thresholds are fixed at each length. No bound on rejecting paths is assumed. The bounds apply to exact acceptance, including deterministic machines. They do not cover bounded error, oracle access or unrestricted machines.
 \newpage
 \section{Runs, regions and a finite tail bound}
 
@@ -274,9 +275,9 @@ For $n=64$ and $S=64^7$, the construction has $P=64$, $r=2^{24}$ and permits $g=
 
 Cheraghchi, Hirahara, Myrisiotis and Yoshida \cite{chmy} study a separate one-way input and one two-way work tape. Their Theorem 16 excludes time $N^{2(\mu'-o(1))}$ for $1/2<\mu'<\mu<1$ even for bounded-error machines with short oracle queries. Their Lemma 20 recalls a decomposition into read-once branching programs. Our proof counts accepted words from independently chosen local projections. It applies at every fixed positive exponent below one and to exact nondeterministic acceptance. It does not extend their error or oracle guarantees.
 
-Quantavane \cite{quant} reports an $N^{1+\mu}$ crossing-sequence bound for nondeterministic machines whose single tape initially holds the input. Our model permits the two heads to move independently. A lower bound in the loaded-tape model does not by itself yield a bound with a separate input head. The announcement describes its circuit input as a hypothesis of the Lean verification. The comparison here concerns the machine models. We make no claim of priority.
+Quantavane \cite{quant} dates Theorem~A to 21 November 2026. The announcement, dated 12 December 2026, reports an $N^{1+\mu}$ lower bound for nondeterministic machines with the input on their only tape. In our model the input and work heads move independently, so the reported bound does not directly apply. The announcement lists circuit assumptions as hypotheses in Lean. We make no claim of priority.
 
-As $\mu$ decreases to zero, the exponent $1+\mu$ tends to one. This does not establish a threshold-independent exponent gap of the kind needed in the magnification setting of \cite{chmy,mmw}.
+As $\mu$ tends to zero, $1+\mu$ tends to one. This leaves no fixed exponent gap across thresholds for the magnification argument in \cite{chmy,mmw}. No conclusion about $\mathrm{P}$ versus $\mathrm{NP}$ follows.
 
 \paragraph{Lean formalization.}
 Names below are in the \id{Adaptive} namespace.
@@ -312,6 +313,6 @@ OpenAI GPT-6.3 Astra proposed the aligned-row argument and assisted with the Lea
 \begin{thebibliography}{9}
 \bibitem{chmy} M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. One-Tape Turing Machine and Branching Program Lower Bounds for MCSP. STACS 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.23}{doi:10.4230/LIPIcs.STACS.2021.23}.
 \bibitem{mmw} D. M. McKay, C. D. Murray and R. R. Williams. Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes. STOC 2019. \href{https://doi.org/10.1145/3313276.3316396}{doi:10.1145/3313276.3316396}.
-\bibitem{quant} Quantavane. \href{https://quantavane.com/results/new/one-tape-mcsp-lower-bound/}{A crossing-sequence lower bound for MCSP on one-tape machines}. Research announcement, 12 December 2026.
+\bibitem{quant} Quantavane. \href{https://quantavane.com/results/new/one-tape-mcsp-lower-bound/}{A crossing-sequence lower bound for MCSP on one-tape machines}. Theorem~A dated 21 November 2026. Announcement dated 12 December 2026.
 \end{thebibliography}
 \end{document}
