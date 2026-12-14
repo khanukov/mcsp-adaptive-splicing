@@ -1,0 +1,42 @@
+name: Update v1.0.0 release notes
+on:
+  push:
+    branches: ['release/edit-mcsp-notes-1.0.0']
+    paths: ['.github/workflows/edit-mcsp-notes.yml']
+permissions:
+  contents: write
+jobs:
+  edit:
+    if: github.repository == 'khanukov/mcsp-adaptive-splicing' && github.actor == 'khanukov'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Update only the acknowledgments in the existing release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: khanukov/mcsp-adaptive-splicing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v1.0.0" --jq .object.sha)" = "cf9c1ea1e424be9c3869261522ba82aa4d72db82"
+          gh release view v1.0.0 --json body > prior.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          notes = json.loads(Path('prior.json').read_text())['body']
+          from hashlib import sha256
+          old, = [line for line in notes.splitlines() if sha256(line.encode()).hexdigest() == '987fe99275afe1140c86670fd6e1a00081b0cdf5db464a29b60b6b889d76a55f']
+          new = "**Acknowledgments.** OpenAI GPT-6.3 Astra proposed the aligned-row argument and assisted with the Lean 4 formalization, test design and manuscript preparation. The author takes responsibility for the work. The accompanying manuscript is a preprint."
+          assert notes.count(old) == 1
+          Path('updated.md').write_text(notes.replace(old, new))
+          PY
+          gh release edit v1.0.0 --notes-file updated.md
+          gh release view v1.0.0 --json body,tagName,publishedAt,url > current.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          record = json.loads(Path('current.json').read_text())
+          assert record.pop('body').strip().replace('\r\n','\n') == Path('updated.md').read_text().strip()
+          print(record)
+          PY
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v1.0.0" --jq .object.sha)" = "cf9c1ea1e424be9c3869261522ba82aa4d72db82"
