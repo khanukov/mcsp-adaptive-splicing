@@ -1,8 +1,14 @@
 # Adaptive splicing and one-work-tape time lower bounds for MCSP
 
-Dmitry Khanukov · Research preprint for review · v0.3.0 · 14 December 2026
+Dmitry Khanukov · Preprint · v1.0.0 · 14 December 2026
 
 [Preprint](paper.pdf) · [LaTeX](paper.tex) · [Finite theorem](Uniform.lean) · [Asymptotic theorems](Consequences.lean) · [Seed distribution](Distribution.lean) · [Verification log](REPLAY.txt) · [Prior work](REVIEW.md)
+
+## Citation and reuse
+
+Dmitry Khanukov (2026). *Adaptive splicing and one-work-tape time lower bounds for MCSP*. Preprint and Lean 4 formalization, version 1.0.0. [BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff)
+
+Please cite the preprint in research building on this result. The text and documentation are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The formalization, scripts and verification files use the [MIT License](LICENSES/MIT.txt). See [LICENSE](LICENSE) for scope.
 
 ## Verified theorem
 
@@ -34,7 +40,7 @@ Use Linux, Bash, Git, elan with the pinned Lean 4.19.0 toolchain, Python 3.11+ a
     bash cache.sh
     bash verify.sh
 
-The first command obtains the relevant mathlib cache. The mathlib revision is c44e0c8ee63ca166450922a373c7409c5d26b00b. First use requires network access for dependencies. The second command builds the project, checks 24 dependency reports, verifies the manifest and runs six independent regression scripts. The permitted foundations are propext, Classical.choice and Quot.sound. A clean project build used cached external dependencies. To rebuild the paper use Tectonic 0.17.0 on paper.tex. With the resources cached, run tectonic --only-cached paper.tex. Rebuilding the PDF may change its bytes, so verify the original files first.
+The first command obtains the relevant mathlib cache. The mathlib revision is c44e0c8ee63ca166450922a373c7409c5d26b00b. First use requires network access for dependencies. The second command builds the project, checks 24 dependency reports, verifies the manifest and runs six regression scripts. The permitted foundations are propext, Classical.choice and Quot.sound. A clean project build used cached external dependencies. To rebuild the paper use Tectonic 0.17.0 on paper.tex. With the resources cached, run tectonic --only-cached paper.tex. Rebuilding the PDF may change its bytes, so verify the original files first.
 
 ## Proof map
 
@@ -52,6 +58,10 @@ The first command obtains the relevant mathlib cache. The mathlib revision is c4
 
 ## Versions and limits
 
-[Version 0.2.0](https://github.com/khanukov/mcsp-adaptive-splicing/tree/201acedf3e08d93886e1c2b9c8bdd6131a213bef) proves the arbitrary-order bounds. Version 0.3.0 adds the binary-order proof and the source chosen before the machine. The alternative bilinear-rank construction, optimality of full k-wise independence and further barriers in [the historical proposal](PAPER.md) and [research notes](Derivations.md) are outside this certificate. The old [preliminary lemmas](Splice.lean) are built separately from the main proof.
+[Version 0.2.0](https://github.com/khanukov/mcsp-adaptive-splicing/tree/201acedf3e08d93886e1c2b9c8bdd6131a213bef) proves the arbitrary-order bounds. [Version 0.3.0](https://github.com/khanukov/mcsp-adaptive-splicing/tree/b56e295ffa8714a095c287bbd2fe43d6a3eb2426) adds the binary-order proof and the source chosen before the machine. The alternative bilinear-rank construction, optimality of full k-wise independence and further barriers in [the historical proposal](https://github.com/khanukov/mcsp-adaptive-splicing/blob/b56e295ffa8714a095c287bbd2fe43d6a3eb2426/PAPER.md) and [research notes](https://github.com/khanukov/mcsp-adaptive-splicing/blob/b56e295ffa8714a095c287bbd2fe43d6a3eb2426/Derivations.md) are outside this certificate. The old [preliminary lemmas](Splice.lean) are built separately from the main proof.
 
-The work used substantial AI assistance and awaits independent review. The [deposit notes](DEPOSIT.md) give the proposed Zenodo metadata. No DOI or open license is asserted in this snapshot.
+Version 1.0.0 retains the Lean sources of version 0.3.0. It updates the paper, licenses, citation and [deposit information](DEPOSIT.md). The proof archive excludes the two historical notes linked above. SHA256SUMS covers the archive contents except itself and the generated REPLAY.txt.
+
+## Research context and AI use
+
+Dmitry Khanukov obtained this result while investigating an approach to P versus NP and presents it as a separate contribution. He used OpenAI GPT-6.3 Astra in proof development. The model proposed the aligned-row argument and assisted with formalization in Lean 4, regression tests and the manuscript. Dmitry Khanukov is the sole author and takes responsibility for the work. This preprint has not been peer reviewed.

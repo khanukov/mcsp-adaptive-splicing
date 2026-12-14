@@ -1,4 +1,4 @@
-> **Historical proposal, v0.1.0.** The [v0.3.0 preprint](paper.pdf) proves both headline time bounds for binary order using aligned rows. This older bilinear-rank construction and its claim of optimal full independence remain outside the Lean proof. See the [proof map](README.md).
+> **Historical proposal, v0.1.0.** The [v1.0.0 preprint](paper.pdf) proves both headline time bounds for binary order using aligned rows. This older bilinear-rank construction and its claim of optimal full independence remain outside the Lean proof. See the [proof map](README.md).
 
 # Time lower bounds for MCSP at small circuit-size thresholds via adaptive splicing
 
@@ -91,4 +91,4 @@ The exponential result only excludes O(N^1.01) for μ > 0.01. Magnification requ
 - [CE] Couveignes and Ezome. [The Equivariant Complexity of Multiplication in Finite Field Extensions](https://arxiv.org/pdf/2110.13763), Theorem 1, p. 8, surveying the classical linear bound.
 - [MMW] McKay, Murray and Williams. [Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes](https://doi.org/10.1145/3313276.3316396), STOC 2019.
 
-See REVIEW.md for related work and limitations. AI-assisted reconstruction. Pending author approval and independent review.
+See REVIEW.md for related work and limitations. Historical research draft. See the current preprint for the proof and AI disclosure.

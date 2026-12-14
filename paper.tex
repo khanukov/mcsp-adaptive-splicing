@@ -3,7 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
-\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov}}
+\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov},pdfsubject={Research preprint, version 1.0.0, CC BY 4.0},pdfkeywords={MCSP, circuit complexity, one-work-tape machines, Lean 4}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\F}{\mathbb F}
@@ -19,7 +19,10 @@
 \begin{center}
 {\LARGE\bfseries Adaptive splicing and one-work-tape\\[4pt] time lower bounds for MCSP}\\[12pt]
 {\large Dmitry Khanukov}\\[4pt]
-Research preprint for review \quad v0.3.0 \quad 14 December 2026
+Preprint \quad Version 1.0.0 \quad 14 December 2026\\[4pt]
+{\small \copyright\ 2026 Dmitry Khanukov \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+\quad \href{https://github.com/khanukov/mcsp-adaptive-splicing}{Lean 4 proof (MIT)}}
 \end{center}
 \begin{abstract}
 We prove a time lower bound for exact MCSP on nondeterministic machines with a separate one-way input and one two-way binary work tape. In binary order, for $N=2^n$ and $2^{21}n^3\le S\le N/(64n)$, some YES input requires $\Omega(NS\log S/n^2)$ steps. We bound the fraction of fast seeds by $1/N$. Each local record either meets few aligned rows or has length at least the size of its input projection. This permits a polynomial source that emits a row per field evaluation. Lean 4 checks the splicing argument, the source, its Boolean circuit and the time bounds.
@@ -238,7 +241,7 @@ Finally compare the low $p$ input bits with each lane index below $P$, mask the 
 \newpage
 \section{The strong bound and its consequences}
 \begin{proof}[Proof of Theorem~\ref{th:main}, binary order]
-With $1\le g\le n$ such that $2^g\le r$, set
+Choose $r$ as below, then take any $1\le g\le n$ with $2^g\le r$ and set
 \[
  r=\floor{\frac{S}{64n^2}},\qquad K=gr,\qquad b=\floor{\frac{KP}{32}} .
 \]
@@ -265,6 +268,9 @@ For $S=n^7$ take $g=\floor{\log n}$. Then $2^g\le n\le r$ eventually. Cancelling
 
 \paragraph{Example.}
 For $n=64$ and $S=64^7$, the construction has $P=64$, $r=2^{24}$ and permits $g=6$. This gives $b=12\cdot 2^{24}$. At most a $2^{-64}$ fraction of the seeds admit a path accepting within $768N$ steps. This is a calculation of the finite parameters, with no enumeration of the input space.
+\paragraph{Author and AI disclosure.}
+Dmitry Khanukov obtained this result while investigating an approach to $\mathrm{P}$ versus $\mathrm{NP}$ and presents it separately. He used OpenAI GPT-6.3 Astra to develop the proof. The model proposed the aligned-row argument and assisted with the Lean formalization, test design and manuscript preparation. The author takes responsibility for the work. This preprint has not been peer reviewed.
+
 \newpage
 \section{Scope, comparisons and reproducibility}
 
@@ -299,8 +305,7 @@ Exponential and polynomial thresholds & \id{strongExponential}, \id{strongPolyno
 \bottomrule
 \end{tabular}
 \end{center}
-From the \href{https://github.com/khanukov/mcsp-adaptive-splicing}{proof repository}, run \id{bash cache.sh} and \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The proof uses the standard foundations \id{propext}, \id{Classical.choice} and \id{Quot.sound}. The development and manuscript were prepared with substantial AI assistance and await independent human review.
-
+In the \href{https://github.com/khanukov/mcsp-adaptive-splicing}{repository}, run \id{bash cache.sh} and \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The audited dependencies are \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
 \small
 \begin{thebibliography}{9}
 \bibitem{chmy} M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. One-Tape Turing Machine and Branching Program Lower Bounds for MCSP. STACS 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.23}{doi:10.4230/LIPIcs.STACS.2021.23}.
