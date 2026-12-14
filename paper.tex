@@ -271,16 +271,41 @@ For $S=n^7$ take $g=\floor{\log n}$. Then $2^g\le n\le r$ eventually. Cancelling
 For $n=64$ and $S=64^7$, the construction has $P=64$, $r=2^{24}$ and permits $g=6$. This gives $b=12\cdot 2^{24}$. At most a $2^{-64}$ fraction of the seeds admit a path accepting within $768N$ steps. This is a calculation of the finite parameters, with no enumeration of the input space.
 
 \newpage
-\section{Scope, comparisons and reproducibility}
+\section{Scope and related work}
 
-Cheraghchi, Hirahara, Myrisiotis and Yoshida \cite{chmy} study a separate one-way input and one two-way work tape. Their Theorem 16 excludes time $N^{2(\mu'-o(1))}$ for $1/2<\mu'<\mu<1$ even for bounded-error machines with short oracle queries. Their Lemma 20 recalls a decomposition into read-once branching programs. Our proof counts accepted words from independently chosen local projections. It applies at every fixed positive exponent below one and to exact nondeterministic acceptance. It does not extend their error or oracle guarantees.
+The placement of the input matters for one-tape lower bounds. Table~\ref{tab:comparison} compares the exponential regime for a fixed rational $0<\mu<1$. Here $n=\log_2 N$ and $S=\floor{N^\mu}$, except for the rounding convention specified below. Each row concerns exact nondeterministic recognition by a fixed machine.
 
-Quantavane \cite{quant} dates Theorem~A to 21 November 2026. The announcement, dated 12 December 2026, reports an $N^{1+\mu}$ lower bound for nondeterministic machines with the input on their only tape. In our model the input and work heads move independently, so the reported bound does not directly apply. The announcement lists circuit assumptions as hypotheses in Lean. We make no claim of priority.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Input & Time lower bound \\
+\midrule
+Canli, Theorem A \cite{canli} & On the only tape & $\Omega(N^{1+\mu}\log N)$ \\
+Thistlethwaite, Theorem 1 \cite{thistle} & Separate, one-way & $\Omega(NS/n^2)$ \\
+Thistlethwaite, Theorem 2 \cite{thistle} & Separate, one-way & $\Omega(NS)$ with rank input \\
+Theorem~\ref{th:main} here & Separate, one-way & $\Omega_\mu(NS/n)$ \\
+\bottomrule
+\end{tabular}
+\caption{Bounds reported for binary order. Machine conventions and the extent of formal verification differ across rows.}
+\label{tab:comparison}
+\end{table}
 
-As $\mu$ tends to zero, $1+\mu$ tends to one. This leaves no fixed exponent gap across thresholds for the magnification argument in \cite{chmy,mmw}. No conclusion about $\mathrm{P}$ versus $\mathrm{NP}$ follows.
+\paragraph{Input on the work tape.}
+Quantavane dates Canli's Theorem~A to 21 November 2026. The announcement and revised manuscript are dated 12 December 2026 \cite{canli}. For $S/n\to\infty$, $S\log S\le N/8$ and fixed state count, the manuscript gives $\Omega(NS\log S)$. The first row uses $S=2^{\floor{\mu n}}$. The Lean declaration \id{theoremA\_machine} proves a counting result for a general language. The application to circuit complexity is in the manuscript. A machine here can move the input and work heads independently, so the single-head bound does not directly apply.
 
-\paragraph{Lean formalization.}
-Names below are in the \id{Adaptive} namespace.
+\paragraph{Separate input.}
+Thistlethwaite \cite{thistle} splices several windows simultaneously and counts the resulting product of accepted tables. His work tape extends in both directions and has a finite alphabet. His circuit basis has no primitive constants. These conventions do not explain the gap between the exponents of $n$ in the table. An extra track can mark the left boundary of our work tape. For $n\ge1$ and $S\ge2$, propagating constants eliminates them from circuits with nonconstant output without increasing size. Either constant output uses at most two gates, by combining a variable with its negation. Finitely many exceptional lengths can be handled in the finite control of a fixed decider.
+
+Thistlethwaite's Lean proof gives the second row directly. For the third it assumes that multiplication in $\mathbb F_{2^B}$ has binary bilinear rank at most $8B$ for $B=2\cdot3^r$ and every integer $r\ge0$. Section~5 of his manuscript derives this input from published results outside Lean. The third row is numerically stronger than ours. Our proof uses the price of each local record to bound how many aligned rows need uniformity. The resulting finite estimate includes the circuit construction in Lean and gives a $1/N$ bound on fast seeds for each sound machine. At $S=n^7$ it yields $\Omega(Nn^5\log n)$. A theorem for fixed $\mu$ cannot simply be specialized by setting $\mu=7\log n/n$. We make no claim of priority.
+
+\paragraph{Error, oracles and magnification.}
+Cheraghchi, Hirahara, Myrisiotis and Yoshida \cite[Theorem~16]{chmy} exclude bounded-error time $N^{2(\mu'-o(1))}$ for $1/2<\mu'<\mu<1$ even with oracle queries of length $N^{o(1)}$. Our proof requires exact acceptance. As $\mu$ tends to zero, $1+\mu$ tends to one. Our bound therefore gives no threshold-independent exponent gap for hardness magnification \cite{chmy,mmw}. No conclusion about $\mathrm{P}$ versus $\mathrm{NP}$ follows.
+
+\newpage
+\section{Reproducing the formalization}
+
+The table maps the proof to the Lean sources. Declaration names are in the \id{Adaptive} namespace. The binary-order theorem and the common source are separate declarations, so the quantifiers over seeds and machines can be checked independently.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -304,7 +329,10 @@ Exponential and polynomial thresholds & \id{strongExponential}, \id{strongPolyno
 \bottomrule
 \end{tabular}
 \end{center}
-In the \href{https://github.com/khanukov/mcsp-adaptive-splicing}{repository}, run \id{bash cache.sh} and \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The audited dependencies are \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+\paragraph{Verification.}
+The \href{https://doi.org/10.5281/zenodo.25208675}{v1.0.1 software archive} contains the same Lean proof as this revision. From the root of the \href{https://github.com/khanukov/mcsp-adaptive-splicing}{repository}, run \id{bash cache.sh} and then \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The second command builds the project, audits 24 declarations, checks file hashes and runs six regression scripts. The \href{https://github.com/khanukov/mcsp-adaptive-splicing/actions/workflows/verify.yml}{GitHub Actions workflow} repeats these steps.
+
+The audit permits only \id{propext}, \id{Classical.choice} and \id{Quot.sound}. Explicit hypotheses occur in theorem statements and do not appear in an axiom report. For instance, \id{uniformBound} requires exact recognition at the given length, while the bound on fast seeds in \id{universalSource} uses only soundness.
 
 \paragraph{Acknowledgments.}
 OpenAI GPT-6.3 Astra proposed the aligned-row argument and assisted with the Lean 4 formalization, test design and manuscript preparation. The author takes responsibility for the work.
@@ -313,6 +341,7 @@ OpenAI GPT-6.3 Astra proposed the aligned-row argument and assisted with the Lea
 \begin{thebibliography}{9}
 \bibitem{chmy} M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. One-Tape Turing Machine and Branching Program Lower Bounds for MCSP. STACS 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.23}{doi:10.4230/LIPIcs.STACS.2021.23}.
 \bibitem{mmw} D. M. McKay, C. D. Murray and R. R. Williams. Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes. STOC 2019. \href{https://doi.org/10.1145/3313276.3316396}{doi:10.1145/3313276.3316396}.
-\bibitem{quant} Quantavane. \href{https://quantavane.com/results/new/one-tape-mcsp-lower-bound/}{A crossing-sequence lower bound for MCSP on one-tape machines}. Theorem~A dated 21 November 2026. Announcement dated 12 December 2026.
+\bibitem{canli} A. Canli (Quantavane). \href{https://github.com/arhancanli/quantavane-onetape-mcsp/blob/2c3eb4adba4aa329d02ec6fdf41df106e6c9da0a/note/onetape-mcsp.pdf}{A crossing-sequence lower bound for the Minimum Circuit Size Problem on one-tape Turing machines}. Theorem~A dated 21 November 2026. Revised manuscript and \href{https://quantavane.com/results/new/one-tape-mcsp-lower-bound/}{announcement}, 12 December 2026. \href{https://github.com/arhancanli/quantavane-onetape-mcsp/blob/2c3eb4adba4aa329d02ec6fdf41df106e6c9da0a/lean/OneTapeMCSP.lean}{Lean source}.
+\bibitem{thistle} T. Thistlethwaite. \href{https://github.com/cubicexpression/one-tape-mcsp-lean/blob/d180ebbdd7ab4cb47267519ec069c0de32581879/paper.pdf}{Machine-Checked One-Tape Time Lower Bounds for Exact MCSP via Simultaneous Multi-Window Splicing}. Manuscript, 2026, Theorems 1 and 2 and Section~5. \href{https://github.com/cubicexpression/one-tape-mcsp-lean/blob/d180ebbdd7ab4cb47267519ec069c0de32581879/OneTapeMCSP/Main.lean}{Lean statements}.
 \end{thebibliography}
 \end{document}

@@ -27,6 +27,8 @@ The [arbitrary-order bounds](Asymptotic.lean) hold for every fixed bijection bet
 
 **Scope.** These bounds do not cover bounded-error algorithms, oracle machines or unrestricted Turing machines. We make no claim of a separation between P and NP.
 
+**Related work.** For fixed rational μ, [Thistlethwaite](https://github.com/cubicexpression/one-tape-mcsp-lean/blob/d180ebbdd7ab4cb47267519ec069c0de32581879/paper.pdf) gives Ω(NS/n²) in Lean and reports Ω(NS) using a rank bound justified outside Lean. Our Ω(NS/n) proof includes the circuit construction in Lean. The [comparison](REVIEW.md) explains the different models and why the case S = n⁷ needs separate analysis.
+
 ## A source chosen before the machine
 
 [Adaptive.universalSource](Distribution.lean) chooses one map from a finite uniform seed space into YES for each admissible pair (n,S). For **each** machine of at most N states that accepts only YES words, at most 1/N of the seeds admit a path accepting within the displayed threshold, including equality. The set of exceptions may differ by machine. Seed multiplicities count. This does not assert uniform sampling from all YES tables.
