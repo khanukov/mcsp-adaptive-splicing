@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this archived version for the Lean formalization. For the mathematical result, cite the accompanying preprint listed in CITATION.bib."
 title: "Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization"
-url: "https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.1"
+doi: "10.5281/zenodo.25208675"
 authors:
   - family-names: Khanukov
     given-names: Dmitry

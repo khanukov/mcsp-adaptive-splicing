@@ -3,6 +3,7 @@
 | Field | Value |
 |---|---|
 | Resource type | Software |
+| Version DOI | [10.5281/zenodo.25208675](https://doi.org/10.5281/zenodo.25208675) |
 | DOI for all versions | [10.5281/zenodo.25207572](https://doi.org/10.5281/zenodo.25207572) |
 | Title | Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization |
 | Creator | Khanukov, Dmitry |

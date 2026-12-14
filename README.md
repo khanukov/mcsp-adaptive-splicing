@@ -58,7 +58,7 @@ To rebuild the preprint, run `xelatex paper.tex` twice with TeX Live. Verify the
 
 **Preprint.** Dmitry Khanukov (2026). [*Adaptive splicing and one-work-tape time lower bounds for MCSP*](paper.pdf). Version 1.0.1.
 
-**Lean formalization.** Khanukov, D. (2026). *Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization* (Version 1.0.1) [Computer software]. [GitHub release v1.0.1](https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.1)
+**Lean formalization.** Khanukov, D. (2026). *Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization* (Version 1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25208675](https://doi.org/10.5281/zenodo.25208675)
 
 [BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25207572) · [Archive information](DEPOSIT.md)
 
