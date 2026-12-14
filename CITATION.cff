@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research draft with its version."
+title: "Time lower bounds for MCSP at small circuit-size thresholds via adaptive splicing"
+authors:
+  - family-names: Khanukov
+    given-names: Dmitry
+version: 0.1.0
+date-released: 2026-12-14
+type: software
