@@ -6,7 +6,11 @@ Dmitry Khanukov · Preprint · v1.0.0 · 14 December 2026
 
 ## Citation and reuse
 
-Dmitry Khanukov (2026). *Adaptive splicing and one-work-tape time lower bounds for MCSP*. Preprint and Lean 4 formalization, version 1.0.0. [BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff)
+**Preprint.** Dmitry Khanukov (2026). [*Adaptive splicing and one-work-tape time lower bounds for MCSP*](https://github.com/khanukov/mcsp-adaptive-splicing/blob/v1.0.0/paper.pdf). Version 1.0.0.
+
+**Lean formalization.** Khanukov, D. (2026). *Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25207573](https://doi.org/10.5281/zenodo.25207573)
+
+[BibTeX for both works](CITATION.bib) · [CITATION.cff](CITATION.cff) · [All versions](https://doi.org/10.5281/zenodo.25207572) · [Archived Git revision](https://archive.softwareheritage.org/swh:1:rev:cf9c1ea1e424be9c3869261522ba82aa4d72db82)
 
 Please cite the preprint in research building on this result. The text and documentation are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The formalization, scripts and verification files use the [MIT License](LICENSES/MIT.txt). See [LICENSE](LICENSE) for scope.
 

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and identify the version of the Lean formalization you used."
-title: "Adaptive splicing and one-work-tape time lower bounds for MCSP"
+message: "Please cite this archived version for the Lean formalization. For the mathematical result, cite the accompanying preprint listed in CITATION.bib."
+title: "Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization"
+doi: "10.5281/zenodo.25207573"
 authors:
   - family-names: Khanukov
     given-names: Dmitry
@@ -16,14 +17,3 @@ keywords:
   - MCSP
   - limited independence
   - one-work-tape machines
-preferred-citation:
-  type: unpublished
-  authors:
-    - family-names: Khanukov
-      given-names: Dmitry
-  title: "Adaptive splicing and one-work-tape time lower bounds for MCSP"
-  year: 2026
-  version: 1.0.0
-  license: CC-BY-4.0
-  notes: "Preprint with accompanying Lean 4 formalization"
-  url: "https://github.com/khanukov/mcsp-adaptive-splicing"

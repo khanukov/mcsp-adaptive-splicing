@@ -3,6 +3,8 @@
 | Field | Value |
 |---|---|
 | Resource type | Software |
+| Version DOI | [10.5281/zenodo.25207573](https://doi.org/10.5281/zenodo.25207573) |
+| DOI for all versions | [10.5281/zenodo.25207572](https://doi.org/10.5281/zenodo.25207572) |
 | Title | Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization |
 | Creator | Khanukov, Dmitry |
 | Version | 1.0.0 |
@@ -32,4 +34,4 @@ The paper and documentation are licensed under CC BY 4.0. The Lean sources, scri
 
 [The release](https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.0) targets the code verified in the [original snapshot](https://github.com/khanukov/mcsp-adaptive-splicing/tree/fa10bbf34c913f30929428b67cf56d51e41515db). Only packaging and metadata have changed since that snapshot. The source archive includes [paper.pdf](paper.pdf), [the full proof](Uniform.lean), [the dependency audit](Audit.lean) and [the original clean build log](REPLAY.txt). The current checksums cover the release files except the log and the checksum list itself. See [README.md](README.md) for the verification commands.
 
-This version uses the GitHub release integration for one software record. The [citation file](CITATION.cff) also gives the preferred citation for the accompanying paper. The [license notice](LICENSE) distinguishes software under MIT from the text under CC BY 4.0.
+This version uses the GitHub release integration for one software record. The [citation file](CITATION.cff) identifies the archived software. [BibTeX](CITATION.bib) provides separate entries for the formalization and its accompanying preprint. The [license notice](LICENSE) distinguishes software under MIT from the text under CC BY 4.0.
