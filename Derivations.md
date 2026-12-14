@@ -1,3 +1,5 @@
+> **Supplementary research notes.** This file preserves earlier derivations, including proposed extensions and instructions from the research handoff. Only the results identified in [the verified manuscript](paper.pdf) and [README](README.md) carry a Lean certificate.
+
 ## 1. Notation, model, and exact claims
 
 Throughout, logarithms are base 2 unless \(\ln\) is displayed. \([N]=\{0,\ldots,N-1\}\). A word is a function \([N]\to\{0,1\}\); the same word is a truth table when \(N=2^n\). Write \(X|_I\) for its projection onto a fixed coordinate set \(I\). The source distribution may have repeated seeds mapping to the same word. Its support is the set of distinct positive-probability words; it need not be uniformly distributed on this support.
@@ -466,3 +468,11 @@ This uses the exact bound dTV(Z,Z|E)=Pr(E^c) and monotonicity under pushforward.
 
 There is no proof that the rectangles in (38) are realized by local transcripts of a fast correct MCSP decider. This distinction is essential for the next research problem. For a deterministic exact decider, a splice product formed from a fixed rejecting tuple and legal local representative histories must be disjoint from Y: otherwise the same input has a legal rejecting execution and should accept. This is not true for nondeterministic acceptance. Finding a realized rejecting tuple that contradicts that constraint is a future research objective, not part of the present theorem.
 
+
+## Source key for the archived notes
+
+- R1. [Earlier machine convention](https://github.com/khanukov/p-np2/blob/4c8e15f5818649cd5054979dccc6763fdb6a2ca8/pnp4/Pnp4/Frontier/OneTapeMagnification/OneTapeMachine.lean). This repository defines its machine independently.
+- R2. [CHMY, full version](https://eccc.weizmann.ac.il/report/2020/103/revision/1/download/).
+- R3. [McKay, Murray and Williams, STOC 2019](https://doi.org/10.1145/3313276.3316396).
+- R4. [Couveignes and Ezome, Theorem 1](https://arxiv.org/abs/2110.13763).
+- R5. [Quantavane announcement](https://quantavane.com/results/new/one-tape-mcsp-lower-bound/).

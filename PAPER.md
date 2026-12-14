@@ -1,3 +1,5 @@
+> **Historical proposal, v0.1.0.** The stronger rank-based bounds below are not certified in Lean. For the verified results and the precise model use [the v0.2.0 paper](paper.pdf) and [the proof map](README.md).
+
 # Time lower bounds for MCSP at small circuit-size thresholds via adaptive splicing
 
 Dmitry Khanukov • Research draft • 14 December 2026

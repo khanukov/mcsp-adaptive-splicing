@@ -1,9 +1,23 @@
 cff-version: 1.2.0
-message: "Please cite this research draft with its version."
-title: "Time lower bounds for MCSP at small circuit-size thresholds via adaptive splicing"
+message: "Please cite the manuscript and specify the version of the Lean development used."
+title: "Adaptive splicing and one-work-tape time lower bounds for MCSP"
 authors:
   - family-names: Khanukov
     given-names: Dmitry
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-14
 type: software
+repository-code: "https://github.com/khanukov/mcsp-adaptive-splicing"
+keywords:
+  - computational complexity
+  - circuit complexity
+  - Lean 4
+  - MCSP
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Khanukov
+      given-names: Dmitry
+  title: "Adaptive splicing and one-work-tape time lower bounds for MCSP"
+  year: 2026
+  url: "https://github.com/khanukov/mcsp-adaptive-splicing"

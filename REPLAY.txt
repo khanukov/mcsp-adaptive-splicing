@@ -1,0 +1,132 @@
+No files to download
+Decompressing 2101 file(s)
+Unpacked in 57 ms
+Completed successfully!
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ℹ [2113/2126] Built Splice
+info: ././././Splice.lean:90:0: 'Splice.replay' depends on axioms: [propext, Quot.sound]
+info: ././././Splice.lean:91:0: 'Splice.frontier' does not depend on any axioms
+info: ././././Splice.lean:92:0: 'Splice.badMass' depends on axioms: [propext, Quot.sound]
+info: ././././Splice.lean:93:0: 'Splice.volume' depends on axioms: [propext, Quot.sound]
+info: ././././Splice.lean:133:0: 'Splice.goodSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2114/2126] Built Machine
+✔ [2115/2126] Built Counting
+✔ [2116/2126] Built Partition
+✔ [2117/2126] Built Encoding
+✔ [2118/2126] Built Finite
+✔ [2119/2126] Built Circuit
+✔ [2120/2126] Built Arithmetic
+✔ [2121/2126] Built Source
+✔ [2122/2126] Built Main
+✔ [2123/2126] Built Asymptotic
+✔ [2124/2126] Built Transfer
+ℹ [2125/2126] Built Audit
+info: ././././Audit.lean:4:0: 'Adaptive.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:5:0: 'Adaptive.codedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:6:0: 'Adaptive.lowerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:7:0: 'Adaptive.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:8:0: 'Adaptive.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:9:0: 'Adaptive.fixedSeedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:10:0: 'Adaptive.yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:11:0: 'Adaptive.formalTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:12:0: 'Adaptive.mcsp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:13:0: 'Adaptive.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:14:0: 'Adaptive.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:15:0: def Adaptive.HardAt : {Q : Type} → Adaptive.Machine Q → ℕ → ℕ → Prop :=
+fun {Q} M n m =>
+  ∀ (A : Adaptive.Address (2 ^ n) n),
+    (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A m) →
+      ∃ y ∈ Adaptive.yes A m,
+        Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * m < 4194304 * n ^ 3 * t
+info: ././././Audit.lean:16:0: Adaptive.mcsp {n m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (A : Adaptive.Address (2 ^ n) n)
+  (q : Fintype.card Q ≤ 2 ^ n) (h : Adaptive.Window (2 ^ n) n m)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A m) :
+  ∃ y ∈ Adaptive.yes A m,
+    Adaptive.accepts M y ∧ ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m < 4194304 * n ^ 3 * t
+info: ././././Audit.lean:17:0: Adaptive.exponential {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) {μ : ℝ} (hp : 0 < μ) (hu : μ < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, Adaptive.HardAt M n (Adaptive.threshold μ n)
+info: ././././Audit.lean:18:0: Adaptive.polynomial {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (A : Adaptive.Address (2 ^ n) n),
+      (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A (n ^ 7)) →
+        ∃ y ∈ Adaptive.yes A (n ^ 7),
+          Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 4 < 4194304 * t
+Build completed successfully.
+'Adaptive.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.codedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.lowerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.fixedSeedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.formalTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.mcsp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Adaptive.HardAt : {Q : Type} → Adaptive.Machine Q → ℕ → ℕ → Prop :=
+fun {Q} M n m =>
+  ∀ (A : Adaptive.Address (2 ^ n) n),
+    (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A m) →
+      ∃ y ∈ Adaptive.yes A m,
+        Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * m < 4194304 * n ^ 3 * t
+Adaptive.mcsp {n m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (A : Adaptive.Address (2 ^ n) n)
+  (q : Fintype.card Q ≤ 2 ^ n) (h : Adaptive.Window (2 ^ n) n m)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A m) :
+  ∃ y ∈ Adaptive.yes A m,
+    Adaptive.accepts M y ∧ ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m < 4194304 * n ^ 3 * t
+Adaptive.exponential {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) {μ : ℝ} (hp : 0 < μ) (hu : μ < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, Adaptive.HardAt M n (Adaptive.threshold μ n)
+Adaptive.polynomial {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (A : Adaptive.Address (2 ^ n) n),
+      (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A (n ^ 7)) →
+        ∃ y ∈ Adaptive.yes A (n ^ 7),
+          Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 4 < 4194304 * t
+Axiom audit passed for 11 declarations.
+checks/D2699_CHECK.py: OK
+checks/D2700_CHECK.py: OK
+checks/D2701_CHECK.py: OK
+checks/D2702_BILINEAR_CHECK.py: OK
+checks/D2702_CHECK.py: OK
+{'local_probability_inequalities': 14007, 'spliced_inputs_verified': 7872, 'accepted_traces': 7630, 'entropy_inequalities': 140, 'cases': 196, 'offset_identity': 196, 'nontrivial_product_traces': 218}
+ALL ASSERTIONS PASSED
+explicit counterexample omitting symbols : (0, 0) (1, 1) -> (1, 0)
+explicit counterexample omitting snapshots : (0, 0, 0, 0, 0, 0) (0, 1, 0, 0, 1, 0) -> (0, 1, 0, 0, 0, 0)
+ALL EXPLICIT COUNTEREXAMPLES VERIFIED
+{'Toom exact products': 240, 'reversal field reductions': 240, 'BSGS and linear synthesis': 105, 'binary recurrence polynomials': 23, 'recurrence basis sequences': 257, 'local source rank checks': 3337, 'sweep vs direct arbitrary strings': 1076, 'exhaustive language counts': 5, 'single-spike rejection': 4, 'phase cap inequalities': 86208, 'checked global phase passes': 17, 'global source rank checks': 600}
+ALL ASSERTIONS PASSED
+{'unknown-length halving checks': 1025, 'global recurrence source passes': 280, 'single-global-source rank checks': 280, 'sliding verifier corrupted strings': 280, 'global simple YES spike rejected': 29, 'sliding vs exact exhaustive sample': 1076, 'global exact recurrence language counts': 5}
+ALL FINAL BARRIER ASSERTIONS PASSED
+{'nondet witness splices': 864, 'nondet finite cases': 108}
+ALL NONDETERMINISTIC SPLICING ASSERTIONS PASSED
+{'residual bijection and weight histograms': 2, 'residual sparse edits': 180}
+ALL RESIDUAL ASSERTIONS PASSED
+case 1 1 1 6 codewords 2 exhaustive True
+case 2 1 1 12 codewords 7 exhaustive True
+case 3 1 1 18 codewords 28 exhaustive False
+case 2 2 1 20 codewords 7 exhaustive False
+case 2 1 2 12 codewords 49 exhaustive False
+case 3 2 2 30 codewords 784 exhaustive False
+field modulus 0x211 primitive orbit size 511
+dense affine counterexample: coeff= [358, 169] rows= [225, 81, 196, 27, 185, 48, 221, 154] b= 222 degree cap= 18
+{'clean windows canonical reconstruction': 1319, 'distinct reversible words no common clean window': 820, 'exact decoder vs brute-force': 66180, 'genuine field sources with sparse errors': 80, 'unknown strides and shifts with sparse errors': 80, 'piecewise field-source decodings': 80, 'dense affine non-coverage counterexample': 1, 'rejected simple interval indicators': 6}
+ALL ASSERTIONS PASSED
+n 2 tensor_terms 3
+n 3 tensor_terms 8
+n 4 tensor_terms 9
+n 5 tensor_terms 22
+n 6 tensor_terms 24
+n 7 tensor_terms 26
+n 8 tensor_terms 27
+{'exhaustive_karatsuba_tensor_products': 87376, 'grouped_matrix_row_checks': 45696, 'contracted_polynomial_vs_horner': 840}
+ALL ASSERTIONS PASSED
+one_gate 3 2 3 YES 14 syndromes 6 max_distance 1 empty_fibers 2
+one_gate 3 3 2 YES 14 syndromes 4 max_distance 0 empty_fibers 0
+one_gate 4 2 8 YES 22 syndromes 8 max_distance 4 empty_fibers 248
+one_gate 4 4 4 YES 22 syndromes 2 max_distance 2 empty_fibers 14
+random_set 8 2 radius 2 covered 102 of 256
+random_set 12 3 radius 3 covered 1906 of 4096
+random_set 16 4 radius 4 covered 29886 of 65536
+random_set 16 6 radius 4 covered 59512 of 65536
+{'pointwise_distance_checks': 131584, 'exact_fiber_size_and_min_distance': 284, 'exact_marginal_checks': 2684, 'exact_distance_witnesses': 600, 'kernel_couplings': 1840, 'exact_syndrome_ball_union_bounds': 4, 'integer_robust_union_bounds': 100}
+ALL ASSERTIONS PASSED

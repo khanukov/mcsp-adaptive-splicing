@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\MC}{\mathrm{MCSP}}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Adaptive splicing and one-work-tape\\[4pt] time lower bounds for MCSP}\\[12pt]
+{\large Dmitry Khanukov}\\[4pt]
+Research preprint for review \quad v0.2.0 \quad 14 December 2026
+\end{center}
+\begin{abstract}
+Consider a nondeterministic machine with a separate one-way input and one two-way binary work tape. For $N=2^n$ and $2^{21}n^3\le S\le N/(64n)$ we prove an $\Omega(NS/n^3)$ lower bound for exact minimum circuit size testing. The bound holds for the shortest accepting computation on some YES input. We also bound the fraction of fast seeds for a specified distribution. We cut each tape region according to its own input consumption and splice computations sharing only local records. This lets us use limited independence even when the machine selects the coordinate sets adaptively. A Lean 4 development checks the machine argument, the source and its circuit size, and the asymptotic consequences.
+\end{abstract}
+
+\section{Main result}
+Index a truth table by any bijection from its $N$ positions to the $n$-bit strings. Let $Y_{n,S}$ consist of tables computed by circuits of at most $S$ AND, OR and NOT gates, with free input and constant wires and unrestricted fan-out. The first two operations have fan-in two. All logarithms are binary.
+
+\begin{theorem}\label{th:main}
+Let $M$ have $q$ states in the model of Section 2. Suppose $n\ge1$, $q\le 2^n=N$ and
+\[
+                 2^{21} n^3\le S,\qquad 64nS\le N .
+\]
+If $M$ accepts exactly $Y_{n,S}$ at length $N$, some accepted $y\in Y_{n,S}$ satisfies
+\[
+             NS < 2^{22} n^3 t
+\]
+for every accepting path of length $t$ on $y$.
+\end{theorem}
+
+For every fixed machine and every fixed $0<\mu<1$, the hypotheses on size and states hold eventually for $S=\floor{2^{\mu n}}$. This gives $\Omega(N^{1+\mu}/n^3)$. Taking $S=n^7$ gives $\Omega(Nn^4)$. Deterministic machines are included by taking a single-valued transition relation. The thresholds are fixed at each length. The machine receives just the table.
+
+The result concerns exact acceptance. There is no time assumption on rejecting inputs or on unsuccessful guesses. The proof provides no bounded-error guarantee. The exponent tends to one as $\mu$ decreases, so this does not establish the fixed-exponent magnification premise discussed in \cite{chmy,mmw}.
+
+\newpage
+\section{Runs, regions and a finite tail bound}
+
+A configuration at time $t$ consists of a state, a cursor $p_t$, a work-head position $h_t$ and a binary tape indexed by the nonnegative integers. The initial state is fixed, both heads start at zero, and every tape cell starts at zero. One instruction reads the current input symbol and the current work bit. It updates the state, writes the old work cell, advances the input by zero or one, and moves the work head by at most one. A left move from zero stays at zero. The cursor saturates at $N$, where the machine sees an end marker. Acceptance is reachability of a final state by a finite path.
+
+Let $X$ be a map from a nonempty finite set of seeds to words of length $N$, with uniform seed. Repeated words are allowed. For every fixed set $J$ of at most $k$ coordinates, require that each specified pattern on $J$ has probability at most $2^{-|J|}$. Since these probabilities sum to one, this is equivalent to exact $k$-wise uniformity.
+
+\begin{theorem}\label{th:tail}
+Suppose all accepted words of length $N$ belong to a set $A$. Fix a cutoff $L$, width $b\ge1$, independence order $k\ge1$ and integer $d\ge0$. Set $T=L+N$, and choose an integer $W$ with $2^W\ge\max(q,T+1,N+1,b,3)$. Put
+\begin{align*}
+ U &= \floor{T/b},\qquad V=\floor{N/k},\\
+ B &= 6W+d + 2(11W+d)(U+V) + 2(W+b)V .
+\end{align*}
+If $|A|2^B<2^N$, the probability that $M$ has an accepting path of length at most $L$ on $X$ is at most $2^{-d}$.
+\end{theorem}
+
+\paragraph{Padding.}
+For each fast seed choose one path. Give final states an extra instruction that advances the input, preserves the work cell, and stays put. Extend the chosen paths to exactly $T$ transitions. Every position is now consumed once, at the step advancing past it. The extended machine accepts no new words since the prefix up to the first final state uses only original instructions.
+
+\paragraph{Spatial averaging.}
+An offset $0\le o<b$ assigns work cell $i\le T$ to region $\floor{(i+o)/b}$. Cells beyond $T$ are never reached. A unit edge from $i$ to $i+1$ crosses a boundary only when $o=b-1-(i\bmod b)$. Summing crossings over offsets costs at most $T$. Choose an offset with at most $U$ crossings for each path separately.
+
+\paragraph{Local time.}
+Write $c_r(t)$ for the number of bits consumed strictly before $t$ with the old work head in region $r$. Give cell $i$ of that region color $(r,\floor{c_r(t)/k})$ at time $t$. The task at $t$ is the color of the current head cell. This definition includes time $T$ even though no instruction is then performed.
+
+\newpage
+\section{Local records and compatibility}
+
+Each consumption belongs to its task. For color $z$ let $J_z$ be the coordinates it consumes. These sets partition the input. Within a fixed color the local counts at consumption times have distinct residues modulo $k$, so $|J_z|\le k$. There are at most $(T+1)(N+1)$ possible colors.
+
+For one color $z=(r,j)$ store the following information.
+\begin{itemize}
+\item Store the offset and the two event counts below.
+\item A \emph{port} occurs at $t<T$ when the task changes membership in $z$ between $t$ and $t+1$. Record $t$ and the state, head, cursor and input symbol at $t+1$.
+\item A \emph{mark} occurs at $t<T$ when the color of region $r$ changes membership in $z$. Record $t$ and the contents of the region at $t+1$ in $b$ bits. Slot $l$ reads cell $\max(0,rb+l-o)$. For an actual cell $i$ of the region, slot $(i+o)\bmod b$ recovers it.
+\end{itemize}
+Both event sets can be enumerated by fixed bijections with initial segments of the integers. For $u$ ports and $v$ marks, the record can be indexed by an integer below $2^m$ where
+\[
+                 m=3W+5Wu+(W+b)v .
+\]
+The header uses three bounded integers. Each port has five bounded entries. The two event lists then have known lengths. The formal encoding uses mixed radices and finite equivalences. We charge for the price $m$ separately in the next section.
+
+\begin{lemma}\label{lem:splice}
+Fix one fast seed and its complete tuple of records. For each color choose any fast donor with the same record for that color. Copy the donor word on $J_z$ for every $z$. The resulting word is accepted.
+\end{lemma}
+\begin{proof}
+The offset and zero initial counts fix initial color membership. Equal event times determine membership of every cell and of the task in $z$ at all times. For cells above $T$ the formal construction uses a common dummy color. At a change of task, the incoming and outgoing donors both agree with the reference path on the public data at that boundary. At a change of cell color they agree on that cell's bit via the snapshots.
+
+The set $J_z$ is fixed by a record even if the timing within a visit differs. Suppose two paths with that record consume position $i$ at times $s<t$. At each time $l+1$ for $s\le l<t$, the first cursor is already above $i$ and the second at most $i$. A port there would equate these cursors. Thus membership in $z$ stays constant between the two consumptions. The reverse ordering is symmetric, and simultaneous consumption uses equal membership directly.
+
+\newpage
+Construct a path using the task donor's public configuration and each cell donor's tape bit at each time. The symbols read on the assembled input agree with those of the task donors by backward induction. At $T$ all cursors see the end marker. On an advancing step below $N$, the consumed coordinate belongs to the donor's common $J_z$, so it was copied. On a stalled step the cursor is unchanged. If the next donor differs, the common port fixes both the cursor and the symbol at the next time. This covers chains of stalls of arbitrary length.
+
+The current task's donor reads a cell owned by the same color, by equality of cell and task membership. Every other cell is unchanged by its own donor: a write there would force that donor's task to have the cell's color as well, contrary to the shared membership trace unless it is the actual head cell. For the task color the other cells remain unchanged by the ordinary one-head rule. The boundary agreements therefore make every assembled transition legal. The first configuration is initial, and the last state is final. Removing padding gives acceptance.
+\end{proof}
+
+\section{Counting without conditioning on the run}
+
+Fix a color and a realized record with price $m$. Write $J$ for its common coordinate set and $D$ for the set of distinct projections onto $J$ of all fast seeds with this record. Occurrence of the record implies membership of the projection in $D$, so
+\[
+ \Pr[\text{fast and carrying this record}]\le |D|2^{-|J|}.
+\]
+The source assumption applies to the original sample space. Conditioning on fast computations or on a record could invalidate that assumption.
+
+Put $w=3W+d$. Charge zero when $J$ is empty and $m+w$ otherwise. A record is bad if $|D|2^{\text{charge}}<2^{|J|}$. A bad record has $m<N$, nonempty $J$, and probability at most $2^{-m-w}$. For each color and price there are at most $2^m$ records. The probability of any bad occurrence among fast seeds is therefore at most
+\[
+             (T+1)(N+1) N\,2^{-w}\le 2^{-d}.
+\]
+If more seeds were fast, one would have no bad records. For its tuple, Lemma~\ref{lem:splice} gives at least $\prod_z|D_z|$ distinct accepted inputs. Indeed, projections are on disjoint sets covering the input, so different choices give different words. It follows that $2^N\le |A|2^{\sum_z\text{charge}_z}$.
+
+\paragraph{Total cost.}
+Region $r$ changes color $\floor{c_r(T)/k}$ times. Their sum is at most $V$. Every change contributes two marks. A task switch occurs only at a region crossing or a color change of the current region. Consequently $\sum_z u_z\le 2(U+V)$. Every color with nonempty projection is the initial task or has a port. Charging $6W+d$ for each such header and price allowance gives $\sum_z\text{charge}_z\le B$. This contradicts the hypothesis of Theorem~\ref{th:tail} and proves it.
+
+\newpage
+\section{A source inside MCSP}
+
+\begin{lemma}\label{lem:source}
+For every $n\ge1$ and $k\ge1$ there is a map from $\F_{2^n}^k$ to truth tables whose uniformly random seed gives exact $k$-wise independence. Each fixed seed has circuit size at most $k(13n^2+4n)$.
+\end{lemma}
+\begin{proof}
+Choose a power basis $1,g,\dots,g^{n-1}$ of $F=\F_{2^n}$ over $\F_2$. Identify each address with the field element having that coordinate vector. At address $x$, output a fixed coordinate of $\sum_{j<k}a_jx^j$.
+
+For $h\le k$ distinct addresses, any assignment of $h$ bits is obtained by interpolating values equal to those bits times the selected basis vector. The interpolant has degree below $h$ for $h>0$ and zero suffices for the empty set. Fix one such coefficient vector for each pattern. For a fixed output pattern, adding these vectors maps the product of its seed fiber and all $2^h$ patterns injectively into the seed space. Indeed the output of the sum determines the added pattern, after which subtraction determines the original seed. This proves the projection bound, including any multiplicities.
+
+For the circuit cost, represent each wire by its Boolean function and retain all previously produced wires. Over $\F_2$ a sum of two bits costs at most four gates via
+\[
+                    (a\lor b)\land\neg(a\land b).
+\]
+Multiplying two field elements first forms $n^2$ bit products. Grouping them by the sum of their exponents and summing each group from zero costs at most $4n^2$ gates in total. There are at most $2n$ resulting wires, including one possible zero wire. For each of $n$ output coordinates, reduction in the power basis selects a fixed subset of those wires, at cost at most $4(2n)$ gates per coordinate. Thus multiplication costs at most $13n^2$, and adding a fixed field element costs at most $4n$. Horner evaluation starting at zero uses $k$ such rounds. The final coordinate is an available wire.
+\end{proof}
+
+\paragraph{Counting the YES set.}
+The formal circuit semantics starts with the $n$ input projections and two constants. A step retains the store or inserts the value of one gate on available wires. Duplicate functions can share a wire because fan-out is unrestricted. A topological ordering realizes any circuit in this semantics. Conversely, a gate insertion can be implemented by pointing to existing wires. With $r=n+S+2$, at most $1+3r^2$ choices suffice per step, including idle choices. Selecting an output gives
+\[
+                  |Y_{n,S}|\le (1+3r^2)^S r\le 2^{6nS}
+\]
+in the window of Theorem~\ref{th:main}, where $r\le 2^n$ and $1+3r^2\le 2^{4n}$.
+
+\newpage
+\section{Parameters and the time lower bound}
+
+Write $N=2^n$. Suppose $4096n\le b\le S$, $64nS\le N$ and $q\le N$. Choose
+\[
+      k=16b,\quad L=\floor{Nb/(4096n)},\quad T=L+N,\quad W=3n,\quad d=n.
+\]
+Then $T+1\le N^3$, so $W$ suffices. With $U,V$ as in Theorem~\ref{th:tail},
+\[
+ 4096nU\le 2N,\qquad 4096nV\le N,\qquad 16bV\le N .
+\]
+The first estimate follows by multiplying $bU\le L+N$ by $4096n$ and using $4096nL\le Nb$. The loss is
+\[
+ B=19n+68n(U+V)+2(3n+b)V < N/2 .
+\]
+Indeed $4096n\le N$, so the terms other than $2bV$ sum to at most $229N/4096$, and $2bV\le N/8$. As $6nS\le 6N/64$, the sparsity condition holds. For any $16b$-wise uniform source, the probability of acceptance within $L$ steps is at most $1/N$ if acceptance is sound for $Y_{n,S}$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $b=\floor{S/(512n^2)}$. The lower threshold gives $b\ge4096n$. Since $16b(13n^2+4n)\le S$, Lemma~\ref{lem:source} supplies the source entirely inside $Y_{n,S}$. Some seed has no accepting path within $L$ steps, yet its word is accepted by correctness. Therefore $Nb<4096nt$ on every accepting path of this word. Using $S<1024n^2 b$ proves the stated constant.
+\end{proof}
+
+\paragraph{Asymptotics.}
+For every $a>1$, $n^j/a^n$ tends to zero for each fixed $j$. Apply this with $a=2^\mu$ and $a=2/2^\mu$ to obtain the two window conditions for $\floor{2^{\mu n}}$. At $S=n^7$ the lower condition reduces to $n^4\ge 2^{21}$, and the upper one follows from $64n^8/2^n\to0$. Each fixed $q$ is eventually at most $2^n$.
+
+\paragraph{What a sharper source would give.}
+The general transfer already proves $Nb<4096nt$ under the above size conditions for any $16b$-wise source supported on YES. Thus $b=\Theta_\mu(S)$ would suffice for $\Omega_\mu(NS/n)$, and $b=\Theta(n^6\log n)$ for $\Omega(Nn^5\log n)$ at $S=n^7$. Neither larger choice is certified here. The separate contraction argument in the repository uses a classical linear bound for bilinear multiplication rank \cite{ce}. Its circuit construction and that rank theorem are outside the Lean proof reported here.
+
+\newpage
+\section{Scope, comparisons and reproducibility}
+
+Cheraghchi, Hirahara, Myrisiotis and Yoshida \cite{chmy} study a separate one-way input and one two-way work tape. Their Theorem 16 excludes time $N^{2(\mu'-o(1))}$ for $1/2<\mu'<\mu<1$ even for bounded-error machines with short oracle queries. Their Lemma 20 recalls a decomposition into read-once branching programs. Our proof instead counts accepted words from independently chosen local projections. It applies at every fixed positive exponent below one and to exact nondeterministic acceptance. It does not extend their error or oracle guarantees.
+
+Quantavane \cite{quant} reports a crossing-sequence result for nondeterministic machines whose single tape initially holds the input. Our model permits the two heads to move independently. A lower bound in the loaded-tape model does not by itself yield a bound with a separate input head. The announcement is a priority lead. We have not independently audited that proof or established priority.
+
+\paragraph{Lean crosswalk.}
+All names below belong to the \id{Adaptive} namespace. The entry points use natural-number inequalities, so no asymptotic multiplicative constants are hidden in the finite theorem.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration or file\\
+\midrule
+Local replay and projection agreement & \id{splice}, \id{Match.parts}\\
+Offset, local counts, switches & \id{Partition.lean}\\
+Decoding and encoding size & \id{serial\_sound}, \id{serial\_bound}\\
+Product counting and finite tail & \id{codedTail}, \id{lowerTail}\\
+Circuit semantics and number of tables & \id{yes\_iff}, \id{yesSize}\\
+Multiplication, source, independence & \id{fieldTimes}, \id{source}, \id{independent}\\
+Transfer and explicit seed bound & \id{transfer}, \id{formalTail}\\
+Theorem~\ref{th:main} and consequences & \id{mcsp}, \id{exponential}, \id{polynomial}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \id{bash cache.sh} and \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The proof uses the standard foundations \id{propext}, \id{Classical.choice} and \id{Quot.sound}. The formal statements specify the machine and circuit conventions directly. Equivalence to other machine encodings, literature comparisons and priority require separate assessment. The development and manuscript were prepared with substantial AI assistance and await independent human review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{chmy} M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. One-Tape Turing Machine and Branching Program Lower Bounds for MCSP. STACS 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.23}{doi:10.4230/LIPIcs.STACS.2021.23}.
+\bibitem{mmw} D. M. McKay, C. D. Murray and R. R. Williams. Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes. STOC 2019. \href{https://doi.org/10.1145/3313276.3316396}{doi:10.1145/3313276.3316396}.
+\bibitem{quant} Quantavane. \href{https://quantavane.com/results/new/one-tape-mcsp-lower-bound/}{A crossing-sequence lower bound for MCSP on one-tape machines}. Research announcement, 12 December 2026.
+\bibitem{ce} J.-M. Couveignes and T. Ezome. The Equivariant Complexity of Multiplication in Finite Field Extensions. \href{https://arxiv.org/abs/2110.13763}{arXiv:2110.13763}, Theorem 1.
+\end{thebibliography}
+\end{document}
