@@ -3,7 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
-\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov},pdfsubject={Research preprint, version 1.0.0, CC BY 4.0},pdfkeywords={MCSP, circuit complexity, one-work-tape machines, Lean 4}}
+\hypersetup{pdftitle={Adaptive splicing and one-work-tape time lower bounds for MCSP},pdfauthor={Dmitry Khanukov},pdfsubject={Research preprint, version 1.0.1, CC BY 4.0},pdfkeywords={MCSP, circuit complexity, one-work-tape machines, Lean 4}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\F}{\mathbb F}
@@ -19,7 +19,7 @@
 \begin{center}
 {\LARGE\bfseries Adaptive splicing and one-work-tape\\[4pt] time lower bounds for MCSP}\\[12pt]
 {\large Dmitry Khanukov}\\[4pt]
-Preprint \quad Version 1.0.0 \quad 14 December 2026\\[4pt]
+Preprint \quad Version 1.0.1 \quad 14 December 2026\\[4pt]
 {\small \copyright\ 2026 Dmitry Khanukov \quad
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
 \quad \href{https://github.com/khanukov/mcsp-adaptive-splicing}{Lean 4 proof (MIT)}}
@@ -268,19 +268,17 @@ For $S=n^7$ take $g=\floor{\log n}$. Then $2^g\le n\le r$ eventually. Cancelling
 
 \paragraph{Example.}
 For $n=64$ and $S=64^7$, the construction has $P=64$, $r=2^{24}$ and permits $g=6$. This gives $b=12\cdot 2^{24}$. At most a $2^{-64}$ fraction of the seeds admit a path accepting within $768N$ steps. This is a calculation of the finite parameters, with no enumeration of the input space.
-\paragraph{Author and AI disclosure.}
-Dmitry Khanukov obtained this result while investigating an approach to $\mathrm{P}$ versus $\mathrm{NP}$ and presents it separately. He used OpenAI GPT-6.3 Astra to develop the proof. The model proposed the aligned-row argument and assisted with the Lean formalization, test design and manuscript preparation. The author takes responsibility for the work. This preprint has not been peer reviewed.
 
 \newpage
 \section{Scope, comparisons and reproducibility}
 
 Cheraghchi, Hirahara, Myrisiotis and Yoshida \cite{chmy} study a separate one-way input and one two-way work tape. Their Theorem 16 excludes time $N^{2(\mu'-o(1))}$ for $1/2<\mu'<\mu<1$ even for bounded-error machines with short oracle queries. Their Lemma 20 recalls a decomposition into read-once branching programs. Our proof counts accepted words from independently chosen local projections. It applies at every fixed positive exponent below one and to exact nondeterministic acceptance. It does not extend their error or oracle guarantees.
 
-Quantavane \cite{quant} reports an $N^{1+\mu}$ crossing-sequence bound for nondeterministic machines whose single tape initially holds the input. Our model permits the two heads to move independently. A lower bound in the loaded-tape model does not by itself yield a bound with a separate input head. The announcement describes its circuit input as a hypothesis of the Lean verification. We have not independently audited their argument or established priority.
+Quantavane \cite{quant} reports an $N^{1+\mu}$ crossing-sequence bound for nondeterministic machines whose single tape initially holds the input. Our model permits the two heads to move independently. A lower bound in the loaded-tape model does not by itself yield a bound with a separate input head. The announcement describes its circuit input as a hypothesis of the Lean verification. The comparison here concerns the machine models. We make no claim of priority.
 
-As $\mu$ decreases to zero, the exponent $1+\mu$ tends to one. This does not establish a threshold-independent exponent gap of the kind needed in the magnification setting of \cite{chmy,mmw}. No conclusion about $\mathrm P$ versus $\mathrm{NP}$ follows.
+As $\mu$ decreases to zero, the exponent $1+\mu$ tends to one. This does not establish a threshold-independent exponent gap of the kind needed in the magnification setting of \cite{chmy,mmw}.
 
-\paragraph{Lean crosswalk.}
+\paragraph{Lean formalization.}
 Names below are in the \id{Adaptive} namespace.
 
 \begin{center}\small
@@ -306,6 +304,10 @@ Exponential and polynomial thresholds & \id{strongExponential}, \id{strongPolyno
 \end{tabular}
 \end{center}
 In the \href{https://github.com/khanukov/mcsp-adaptive-splicing}{repository}, run \id{bash cache.sh} and \id{bash verify.sh} with Lean 4.19.0 and the locked mathlib revision. The audited dependencies are \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+
+\paragraph{Acknowledgments.}
+OpenAI GPT-6.3 Astra proposed the aligned-row argument and assisted with the Lean 4 formalization, test design and manuscript preparation. The author takes responsibility for the work.
+
 \small
 \begin{thebibliography}{9}
 \bibitem{chmy} M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida. One-Tape Turing Machine and Branching Program Lower Bounds for MCSP. STACS 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.23}{doi:10.4230/LIPIcs.STACS.2021.23}.

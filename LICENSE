@@ -15,7 +15,7 @@ Third-party works and dependencies retain their own terms. This notice
 applies to the extent that the author holds the relevant rights.
 
 For academic use please cite Dmitry Khanukov, "Adaptive splicing and
-one-work-tape time lower bounds for MCSP" (2026), version 1.0.0.
+one-work-tape time lower bounds for MCSP" (2026), indicating the version used.
 See CITATION.cff or CITATION.bib. This citation request adds no
 condition to either license.
 
