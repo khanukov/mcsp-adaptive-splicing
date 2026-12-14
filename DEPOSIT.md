@@ -3,16 +3,15 @@
 | Field | Value |
 |---|---|
 | Resource type | Software |
-| Version DOI | [10.5281/zenodo.25207573](https://doi.org/10.5281/zenodo.25207573) |
 | DOI for all versions | [10.5281/zenodo.25207572](https://doi.org/10.5281/zenodo.25207572) |
 | Title | Adaptive splicing and one-work-tape time lower bounds for MCSP — Lean 4 formalization |
 | Creator | Khanukov, Dmitry |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Language | English |
 | Publication date for this version | 2026-12-14 |
 | Keywords | Minimum Circuit Size Problem, one-work-tape Turing machines, time lower bounds, nondeterminism, limited independence, Lean 4 |
 | Repository | https://github.com/khanukov/mcsp-adaptive-splicing |
-| Files | Source archive of GitHub release v1.0.0, including paper.pdf |
+| Files | Source archive of GitHub release v1.0.1, including paper.pdf |
 | Licenses | CC BY 4.0 for the paper and documentation, MIT for the software |
 | Copyright | © 2026 Dmitry Khanukov |
 | Access | Public |
@@ -26,7 +25,7 @@ The archive includes the research preprint, the Lean 4.19.0 formalization, pinne
 
 ## Reproduction and citation
 
-The [v1.0.0 archive](https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.0) contains the original preprint. The current [preprint](paper.pdf) is editorial revision 1.0.1. The Lean sources, dependency lock and tests match the [archived v1.0.0 revision](https://archive.softwareheritage.org/swh:1:rev:cf9c1ea1e424be9c3869261522ba82aa4d72db82). [REPLAY.txt](REPLAY.txt) records the original clean build. See [README.md](README.md) for the verification commands and [Audit.lean](Audit.lean) for the declarations checked.
+This [release](https://github.com/khanukov/mcsp-adaptive-splicing/releases/tag/v1.0.1) revises the preprint and documentation. The Lean sources, dependency lock and tests match the [archived v1.0.0 revision](https://archive.softwareheritage.org/swh:1:rev:cf9c1ea1e424be9c3869261522ba82aa4d72db82). [REPLAY.txt](REPLAY.txt) records the original clean build. See [README.md](README.md) for the verification commands and [Audit.lean](Audit.lean) for the declarations checked.
 
 The DOI identifies the software archive. [BibTeX](CITATION.bib) provides separate entries for the [preprint](paper.pdf) and [formalization](CITATION.cff). The [license notice](LICENSE) distinguishes software under MIT from the text under CC BY 4.0.
 
