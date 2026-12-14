@@ -1,48 +1,57 @@
 # Adaptive splicing and one-work-tape time lower bounds for MCSP
 
-Dmitry Khanukov · Research preprint for review · v0.2.0 · 14 December 2026
+Dmitry Khanukov · Research preprint for review · v0.3.0 · 14 December 2026
 
-[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Theorem statements](Asymptotic.lean) · [Dependency audit](Audit.lean) · [Replay log](REPLAY.txt) · [Related work](REVIEW.md)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Finite theorem](Uniform.lean) · [Asymptotic theorems](Consequences.lean) · [Seed distribution](Distribution.lean) · [Verification log](REPLAY.txt) · [Prior work](REVIEW.md)
 
-## Verified result
+## Verified theorem
 
-Let N = 2ⁿ. A finite-state nondeterministic machine has a separate one-way read-only input and one two-way, initially blank binary work tape. It accepts exactly the truth tables with AND/OR/NOT circuit size at most S at this length. For n ≥ 1, at most N states and
+Let N = 2ⁿ. A nondeterministic machine reads the truth table in increasing binary order on a separate one-way read-only input, with one initially blank two-way binary work tape. It accepts exactly the tables of circuit size at most S at this length. Circuits have binary AND and OR, unary NOT, free inputs and constants, and unrestricted fan-out. The threshold is fixed for the length.
 
-    2²¹ n³ ≤ S    and    64 n S ≤ N,
+For n ≥ 8, at most N states and 2²¹ n³ ≤ S ≤ N/(64n), there is an accepted table on which **every accepting path** of length t satisfies
 
-there exists an accepted truth table for which **every** accepting path of length t satisfies
+    N S ⌊log₂ S⌋ < 2²⁸ n² t.
 
-    N S < 2²² n³ t.
+The [finite bound](Uniform.lean) and the two [eventual bounds](Consequences.lean) require no external rank theorem, circuit-size hypothesis for a generator, or unproved machine lemma. The correctness premise specifies the decision problem. For each fixed machine the eventual bounds apply at every sufficiently large length where the machine is correct.
 
-The declaration [Adaptive.mcsp](Main.lean) proves the finite statement. It requires no rank conjecture, unproved generator or assumed splicing property. The correctness premise means equality of the machine's acceptance set and the defined YES set at this length. The two eventual theorems quantify over a fixed machine and any bijective address order.
-
-| Threshold | Bound proved in Lean | Declaration |
+| Threshold | Binary order | Any address bijection |
 |---|---|---|
-| S = ⌊2^(μn)⌋, fixed real 0 < μ < 1 | Ω(NS/n³) | Adaptive.exponential |
-| S = n⁷ | Ω(Nn⁴) | Adaptive.polynomial |
+| S = ⌊2^(μn)⌋, fixed real 0 < μ < 1 | Ω_μ(NS/n) | Ω(NS/n³) |
+| S = n⁷ | Ω(Nn⁵ log n) | Ω(Nn⁴) |
 
-[Adaptive.formalTail](Main.lean) bounds the fast fraction of polynomial coefficient seeds by 1/N. The distribution can have repeated words. It need not be uniform over YES. No statement about bounded error, unrestricted machines or P versus NP follows.
+The last column retains the [earlier result](Asymptotic.lean). No bounded-error, oracle, unrestricted machine, or P versus NP separation is claimed.
 
-## Reproduction
+## A source chosen before the machine
 
-Use Linux, Git, Bash, elan with Lean 4.19.0, Python 3.11+ and sha256sum. From the repository root run
+[Adaptive.universalSource](Distribution.lean) chooses one map from a finite uniform seed space into YES for each admissible pair (n,S). For **each** machine of at most N states that accepts only YES words, at most 1/N of the seeds admit a path accepting within the displayed threshold, including equality. The set of exceptions may differ by machine. Seed multiplicities count. This does not assert uniform sampling from all YES tables.
+
+Why the order matters is visible in [Grid.lean](Grid.lean). Divide the input into rows of P bits, where P is the largest power of two at most n. A color consuming J in a path and having u boundary events meets at most |J|/P + u + 1 rows. A local record needs a probability bound only when it costs fewer than |J| bits. Such a record meets few enough rows to use polynomial interpolation. The circuit emits P bits per evaluation and shares subset sums across coefficient blocks.
+
+## Reproduce
+
+Use Linux, Bash, Git, elan with the pinned Lean 4.19.0 toolchain, Python 3.11+ and sha256sum. From the repository root run
 
     bash cache.sh
     bash verify.sh
 
-The first command obtains the relevant mathlib binary cache. The locked mathlib revision is c44e0c8ee63ca166450922a373c7409c5d26b00b. Dependencies require network access on first use. The second builds every project module, inspects eleven dependency reports and runs the five original finite regressions. Only propext, Classical.choice and Quot.sound are allowed in those reports. The inspected Lean source is the proof artifact. Python examples and stored logs serve as checks. A clean project build was run with a shared dependency cache. Use Tectonic 0.17.0 on paper.tex to regenerate the paper.
+The first command obtains the relevant mathlib cache. The mathlib revision is c44e0c8ee63ca166450922a373c7409c5d26b00b. First use requires network access for dependencies. The second command builds the project, checks 24 dependency reports, verifies the manifest and runs six independent regression scripts. The permitted foundations are propext, Classical.choice and Quot.sound. A clean project build used cached external dependencies. To rebuild the paper use Tectonic 0.17.0 on paper.tex. With the resources cached, run tectonic --only-cached paper.tex. Rebuilding the PDF may change its bytes, so verify the original files first.
 
 ## Proof map
 
-1. [Machine](Machine.lean) gives operational semantics, conservation of consumed coordinates and donor replay at each transition.
-2. [Counting](Counting.lean) bounds unions of bad records and constructs an injection of independent block choices into accepted words.
-3. [Partition](Partition.lean) derives the offset, local epochs and switch budget. [Encoding](Encoding.lean) packs and decodes event data.
-4. [Finite](Finite.lean) proves normalization and the general finite tail bound.
-5. [Circuit](Circuit.lean) defines Boolean wire stores and counts reachable tables. [Arithmetic](Arithmetic.lean) compiles power-basis field arithmetic. [Source](Source.lean) proves independence by interpolation and YES membership by Horner evaluation.
-6. [Main](Main.lean) instantiates the numerical constants. [Asymptotic](Asymptotic.lean) proves both eventual results. [Transfer](Transfer.lean) characterizes YES and states a separate reduction for future circuit improvements.
+| Component | Lean entry points |
+|---|---|
+| Machine, acceptance, splicing | [Machine](Machine.lean), [Finite](Finite.lean) |
+| Event encoding and local cost | [Partition](Partition.lean), [Encoding](Encoding.lean) |
+| Counting and restricted marginals | [Counting](Counting.lean), [Grid](Grid.lean), [RowTail](RowTail.lean) |
+| Boolean gates, circuit count and arithmetic | [Circuit](Circuit.lean), [Arithmetic](Arithmetic.lean), [Transfer](Transfer.lean) |
+| Field and arbitrary-order baseline | [Source](Source.lean), [Main](Main.lean), [Asymptotic](Asymptotic.lean) |
+| Binary addressing and row interpolation | [WordSource](WordSource.lean) |
+| Packed Horner evaluation and lane selection | [Packed](Packed.lean), [Selector](Selector.lean) |
+| Constants, source tail and finite time | [Strong](Strong.lean), [Uniform](Uniform.lean), [Distribution](Distribution.lean) |
+| Fixed-machine asymptotics and dependency reports | [Consequences](Consequences.lean), [Audit](Audit.lean) |
 
-## Scope of the archive
+## Versions and limits
 
-The earlier [stronger proposal](PAPER.md) and [research notes](Derivations.md) are supplements. Their Ω(NS/n) and Ω(Nn⁵ log n) bounds, optimal-independence claim and auxiliary barriers are outside the verified theorem. The old Splice.lean contains independent preliminary lemmas. The main proof does not import it.
+[Version 0.2.0](https://github.com/khanukov/mcsp-adaptive-splicing/tree/201acedf3e08d93886e1c2b9c8bdd6131a213bef) proves the arbitrary-order bounds. Version 0.3.0 adds the binary-order proof and the source chosen before the machine. The alternative bilinear-rank construction, optimality of full k-wise independence and further barriers in [the historical proposal](PAPER.md) and [research notes](Derivations.md) are outside this certificate. The old [preliminary lemmas](Splice.lean) are built separately from the main proof.
 
-The work used substantial AI assistance. Independent mathematical review, priority assessment, author sign-off and license selection remain open. No DOI is assigned here. See [Deposit notes](DEPOSIT.md).
+The work used substantial AI assistance and awaits independent review. The [deposit notes](DEPOSIT.md) give the proposed Zenodo metadata. No DOI or open license is asserted in this snapshot.

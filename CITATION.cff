@@ -4,7 +4,7 @@ title: "Adaptive splicing and one-work-tape time lower bounds for MCSP"
 authors:
   - family-names: Khanukov
     given-names: Dmitry
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-14
 type: software
 repository-code: "https://github.com/khanukov/mcsp-adaptive-splicing"
@@ -13,6 +13,8 @@ keywords:
   - circuit complexity
   - Lean 4
   - MCSP
+  - limited independence
+  - one-work-tape machines
 preferred-citation:
   type: unpublished
   authors:

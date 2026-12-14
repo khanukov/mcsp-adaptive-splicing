@@ -7,8 +7,8 @@ open scoped Classical
 
 variable {Q : Type} [Fintype Q] {n N m b : ℕ}
 
--- This theorem has an explicit circuit membership premise. Neither of the two
--- unconditional asymptotic theorems calls it.
+-- This theorem has an explicit circuit membership premise. None of the
+-- asymptotic time lower bounds calls it.
 theorem fixedSeedTransfer (M : Machine Q) (A : Address (2^n) n)
     (q : Fintype.card Q ≤ 2^n) (hn : 0 < n)
     (lo : 4096*n ≤ b) (hi : b ≤ m) (sp : 64*n*m ≤ 2^n)

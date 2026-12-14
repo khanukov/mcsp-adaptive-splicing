@@ -1,4 +1,4 @@
-> **Historical proposal, v0.1.0.** The stronger rank-based bounds below are not certified in Lean. For the verified results and the precise model use [the v0.2.0 paper](paper.pdf) and [the proof map](README.md).
+> **Historical proposal, v0.1.0.** The [v0.3.0 preprint](paper.pdf) proves both headline time bounds for binary order using aligned rows. This older bilinear-rank construction and its claim of optimal full independence remain outside the Lean proof. See the [proof map](README.md).
 
 # Time lower bounds for MCSP at small circuit-size thresholds via adaptive splicing
 

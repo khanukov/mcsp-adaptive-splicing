@@ -1,26 +1,35 @@
 No files to download
 Decompressing 2101 file(s)
-Unpacked in 57 ms
+Unpacked in 117 ms
 Completed successfully!
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-ℹ [2113/2126] Built Splice
+ℹ [2113/2135] Built Splice
 info: ././././Splice.lean:90:0: 'Splice.replay' depends on axioms: [propext, Quot.sound]
 info: ././././Splice.lean:91:0: 'Splice.frontier' does not depend on any axioms
 info: ././././Splice.lean:92:0: 'Splice.badMass' depends on axioms: [propext, Quot.sound]
 info: ././././Splice.lean:93:0: 'Splice.volume' depends on axioms: [propext, Quot.sound]
 info: ././././Splice.lean:133:0: 'Splice.goodSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [2114/2126] Built Machine
-✔ [2115/2126] Built Counting
-✔ [2116/2126] Built Partition
-✔ [2117/2126] Built Encoding
-✔ [2118/2126] Built Finite
-✔ [2119/2126] Built Circuit
-✔ [2120/2126] Built Arithmetic
-✔ [2121/2126] Built Source
-✔ [2122/2126] Built Main
-✔ [2123/2126] Built Asymptotic
-✔ [2124/2126] Built Transfer
-ℹ [2125/2126] Built Audit
+✔ [2114/2135] Built Machine
+✔ [2115/2135] Built Counting
+✔ [2116/2135] Built Partition
+✔ [2117/2135] Built Encoding
+✔ [2118/2135] Built Finite
+✔ [2119/2135] Built Circuit
+✔ [2120/2135] Built Arithmetic
+✔ [2121/2135] Built Source
+✔ [2122/2135] Built Main
+✔ [2123/2135] Built Asymptotic
+✔ [2124/2135] Built Transfer
+✔ [2125/2135] Built Grid
+✔ [2126/2135] Built RowTail
+✔ [2127/2135] Built WordSource
+✔ [2128/2135] Built Packed
+✔ [2129/2135] Built Selector
+✔ [2130/2135] Built Strong
+✔ [2131/2135] Built Consequences
+✔ [2132/2135] Built Uniform
+✔ [2133/2135] Built Distribution
+ℹ [2134/2135] Built Audit
 info: ././././Audit.lean:4:0: 'Adaptive.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././Audit.lean:5:0: 'Adaptive.codedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././Audit.lean:6:0: 'Adaptive.lowerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,6 +60,60 @@ info: ././././Audit.lean:18:0: Adaptive.polynomial {Q : Type} [Fintype Q] (M : A
       (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A (n ^ 7)) →
         ∃ y ∈ Adaptive.yes A (n ^ 7),
           Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 4 < 4194304 * t
+info: ././././Audit.lean:20:0: 'Adaptive.localTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:21:0: 'Adaptive.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:22:0: 'Adaptive.cheapRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:23:0: 'Adaptive.rowSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:24:0: 'Adaptive.rowIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:25:0: 'Adaptive.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:26:0: 'Adaptive.smallRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:27:0: 'Adaptive.strongTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:28:0: 'Adaptive.strongFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:29:0: 'Adaptive.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:30:0: 'Adaptive.strongPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:31:0: 'Adaptive.strongExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:32:0: Adaptive.strongTail {n g m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n) (gp : 0 < g) (gn : g ≤ n) (gr : 2 ^ g ≤ Adaptive.roundCount n m)
+  (sound : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y → y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ X,
+    (∀ (a : Fin (g * Adaptive.roundCount n m) → GaloisField 2 n), X a ∈ Adaptive.yes (Adaptive.ordinary n) m) ∧
+      {s | Adaptive.fast M (Adaptive.limitAt (2 ^ n) n (Adaptive.rowWidth n m g)) (X s)}.card * 2 ^ n ≤
+        Fintype.card (Fin (g * Adaptive.roundCount n m) → GaloisField 2 n)
+info: ././././Audit.lean:33:0: Adaptive.strongFinite {n g m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n) (gp : 0 < g) (gn : g ≤ n) (gr : 2 ^ g ≤ Adaptive.roundCount n m)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) m,
+    Adaptive.accepts M y ∧ ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m * g < 67108864 * n ^ 2 * t
+info: ././././Audit.lean:34:0: Adaptive.uniformBound {Q : Type} [Fintype Q] {n m : ℕ} (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) m,
+    Adaptive.accepts M y ∧
+      ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m * Nat.log 2 m < 268435456 * n ^ 2 * t
+info: ././././Audit.lean:35:0: Adaptive.strongPolynomial {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) (n ^ 7)) →
+      ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) (n ^ 7),
+        Adaptive.accepts M y ∧
+          ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 5 * Nat.log 2 n < 67108864 * t
+info: ././././Audit.lean:36:0: Adaptive.strongExponential {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) {μ : ℝ} (hp : 0 < μ) (hu : μ < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (∀ (y : Adaptive.Word (2 ^ n)),
+            Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) (Adaptive.threshold μ n)) →
+          ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) (Adaptive.threshold μ n),
+            Adaptive.accepts M y ∧
+              ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * Adaptive.threshold μ n < C * n * t
+info: ././././Audit.lean:37:0: 'Adaptive.universalSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:38:0: Adaptive.universalSource (n m : ℕ) (hn : 8 ≤ n) (lo : 2097152 * n ^ 3 ≤ m) (hi : 64 * n * m ≤ 2 ^ n) :
+  ∃ X,
+    (∀ (s : Adaptive.Seed n m), X s ∈ Adaptive.yes (Adaptive.ordinary n) m) ∧
+      ∀ (Q : Type) [inst : Fintype Q] (M : Adaptive.Machine Q),
+        Fintype.card Q ≤ 2 ^ n →
+          (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y → y ∈ Adaptive.yes (Adaptive.ordinary n) m) →
+            {s | ∃ t a, Adaptive.Run M (X s) t a ∧ 268435456 * n ^ 2 * t ≤ 2 ^ n * m * Nat.log 2 m}.card * 2 ^ n ≤
+              Fintype.card (Adaptive.Seed n m)
 Build completed successfully.
 'Adaptive.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Adaptive.codedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -82,12 +145,103 @@ Adaptive.polynomial {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) :
       (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes A (n ^ 7)) →
         ∃ y ∈ Adaptive.yes A (n ^ 7),
           Adaptive.accepts M y ∧ ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 4 < 4194304 * t
-Axiom audit passed for 11 declarations.
+'Adaptive.localTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.cheapRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.rowSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.rowIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.smallRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.strongTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.strongFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.strongPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.strongExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adaptive.strongTail {n g m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n) (gp : 0 < g) (gn : g ≤ n) (gr : 2 ^ g ≤ Adaptive.roundCount n m)
+  (sound : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y → y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ X,
+    (∀ (a : Fin (g * Adaptive.roundCount n m) → GaloisField 2 n), X a ∈ Adaptive.yes (Adaptive.ordinary n) m) ∧
+      {s | Adaptive.fast M (Adaptive.limitAt (2 ^ n) n (Adaptive.rowWidth n m g)) (X s)}.card * 2 ^ n ≤
+        Fintype.card (Fin (g * Adaptive.roundCount n m) → GaloisField 2 n)
+Adaptive.strongFinite {n g m : ℕ} {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n) (gp : 0 < g) (gn : g ≤ n) (gr : 2 ^ g ≤ Adaptive.roundCount n m)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) m,
+    Adaptive.accepts M y ∧ ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m * g < 67108864 * n ^ 2 * t
+Adaptive.uniformBound {Q : Type} [Fintype Q] {n m : ℕ} (M : Adaptive.Machine Q) (q : Fintype.card Q ≤ 2 ^ n)
+  (h : Adaptive.Window (2 ^ n) n m) (hn : 8 ≤ n)
+  (correct : ∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) m) :
+  ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) m,
+    Adaptive.accepts M y ∧
+      ∀ (t : ℕ) (a : Adaptive.Path Q), Adaptive.Run M y t a → 2 ^ n * m * Nat.log 2 m < 268435456 * n ^ 2 * t
+Adaptive.strongPolynomial {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) (n ^ 7)) →
+      ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) (n ^ 7),
+        Adaptive.accepts M y ∧
+          ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * n ^ 5 * Nat.log 2 n < 67108864 * t
+Adaptive.strongExponential {Q : Type} [Fintype Q] (M : Adaptive.Machine Q) {μ : ℝ} (hp : 0 < μ) (hu : μ < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (∀ (y : Adaptive.Word (2 ^ n)),
+            Adaptive.accepts M y ↔ y ∈ Adaptive.yes (Adaptive.ordinary n) (Adaptive.threshold μ n)) →
+          ∃ y ∈ Adaptive.yes (Adaptive.ordinary n) (Adaptive.threshold μ n),
+            Adaptive.accepts M y ∧
+              ∀ (t : ℕ) (p : Adaptive.Path Q), Adaptive.Run M y t p → 2 ^ n * Adaptive.threshold μ n < C * n * t
+'Adaptive.universalSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adaptive.universalSource (n m : ℕ) (hn : 8 ≤ n) (lo : 2097152 * n ^ 3 ≤ m) (hi : 64 * n * m ≤ 2 ^ n) :
+  ∃ X,
+    (∀ (s : Adaptive.Seed n m), X s ∈ Adaptive.yes (Adaptive.ordinary n) m) ∧
+      ∀ (Q : Type) [inst : Fintype Q] (M : Adaptive.Machine Q),
+        Fintype.card Q ≤ 2 ^ n →
+          (∀ (y : Adaptive.Word (2 ^ n)), Adaptive.accepts M y → y ∈ Adaptive.yes (Adaptive.ordinary n) m) →
+            {s | ∃ t a, Adaptive.Run M (X s) t a ∧ 268435456 * n ^ 2 * t ≤ 2 ^ n * m * Nat.log 2 m}.card * 2 ^ n ≤
+              Fintype.card (Adaptive.Seed n m)
+Axiom audit passed for 24 declarations.
+.gitignore: OK
+Arithmetic.lean: OK
+Asymptotic.lean: OK
+Audit.lean: OK
+CITATION.cff: OK
+Circuit.lean: OK
+Consequences.lean: OK
+Counting.lean: OK
+DEPOSIT.md: OK
+Derivations.md: OK
+Distribution.lean: OK
+Encoding.lean: OK
+Finite.lean: OK
+Grid.lean: OK
+Machine.lean: OK
+Main.lean: OK
+PAPER.md: OK
+Packed.lean: OK
+Partition.lean: OK
+README.md: OK
+REVIEW.md: OK
+RowTail.lean: OK
+Selector.lean: OK
+Source.lean: OK
+Splice.lean: OK
+Strong.lean: OK
+Transfer.lean: OK
+Uniform.lean: OK
+WordSource.lean: OK
+cache.sh: OK
 checks/D2699_CHECK.py: OK
 checks/D2700_CHECK.py: OK
 checks/D2701_CHECK.py: OK
 checks/D2702_BILINEAR_CHECK.py: OK
 checks/D2702_CHECK.py: OK
+checks/rows.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paper.pdf: OK
+paper.tex: OK
+verify.sh: OK
 {'local_probability_inequalities': 14007, 'spliced_inputs_verified': 7872, 'accepted_traces': 7630, 'entropy_inequalities': 140, 'cases': 196, 'offset_identity': 196, 'nontrivial_product_traces': 218}
 ALL ASSERTIONS PASSED
 explicit counterexample omitting symbols : (0, 0) (1, 1) -> (1, 0)
@@ -130,3 +284,4 @@ random_set 16 4 radius 4 covered 29886 of 65536
 random_set 16 6 radius 4 covered 59512 of 65536
 {'pointwise_distance_checks': 131584, 'exact_fiber_size_and_min_distance': 284, 'exact_marginal_checks': 2684, 'exact_distance_witnesses': 600, 'kernel_couplings': 1840, 'exact_syndrome_ball_union_bounds': 4, 'integer_robust_union_bounds': 100}
 ALL ASSERTIONS PASSED
+Row masks and widths: 90114 field bits: 10752 parameter sets: 30

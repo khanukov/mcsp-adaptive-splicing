@@ -1,5 +1,5 @@
 name = "adaptive_splicing"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["AdaptiveProof"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "AdaptiveProof"
-roots = ["Machine", "Counting", "Partition", "Encoding", "Finite", "Circuit", "Arithmetic", "Source", "Main", "Asymptotic", "Splice", "Transfer", "Audit"]
+roots = ["Machine", "Counting", "Partition", "Encoding", "Finite", "Circuit", "Arithmetic", "Source", "Main", "Asymptotic", "Splice", "Transfer", "Grid", "RowTail", "WordSource", "Packed", "Selector", "Strong", "Consequences", "Uniform", "Distribution", "Audit"]

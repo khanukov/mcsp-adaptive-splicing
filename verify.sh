@@ -14,7 +14,7 @@ lake env lean -DwarningAsError=true Audit.lean | tee "$audit"
 python3 - "$audit" <<'PY'
 import pathlib, re, sys
 s = pathlib.Path(sys.argv[1]).read_text()
-expected = set("splice codedTail lowerTail source transfer fixedSeedTransfer yes_iff formalTail mcsp exponential polynomial".split())
+expected = set("splice codedTail lowerTail source transfer fixedSeedTransfer yes_iff formalTail mcsp exponential polynomial localTail rowBound cheapRows rowSound rowIndependent packed smallRows strongTail strongFinite uniformBound strongPolynomial strongExponential universalSource".split())
 seen = {}
 for name, deps in re.findall(r"'Adaptive\.(\w+)' depends on axioms: \[([^\]]*)\]", s):
     seen[name] = set(deps.split(', '))

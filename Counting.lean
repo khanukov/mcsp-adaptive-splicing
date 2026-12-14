@@ -11,6 +11,9 @@ def mask (J : Finset (Fin N)) (x : Word N) : Word N :=
   fun i => if i ∈ J then x i else false
 
 -- S indexes fast seeds only, D counts the original sample space.
+def Marginal [Fintype S] (X : S → Word N) (D : ℕ) (J : Finset (Fin N)) :=
+  ∀ w : Word N, #{s | mask J (X s) = w} * 2^J.card ≤ D
+
 def Spread [Fintype S] (X : S → Word N) (k D : ℕ) :=
   ∀ J : Finset (Fin N), J.card ≤ k → ∀ w : Word N,
     #{s | mask J (X s) = w} * 2^J.card ≤ D
@@ -23,8 +26,8 @@ def fiber (f : S → ℕ × ℕ) (s : S) := univ.filter (fun u => f u = f s)
 def blocks (X : S → Word N) (f : S → ℕ × ℕ) (s : S) (J : Finset (Fin N)) :=
   (fiber f s).image (fun u => mask J (X u))
 
-theorem fiber_count (sp : Spread X k D) (f : S → ℕ × ℕ) (s : S)
-    {J : Finset (Fin N)} (hj : J.card ≤ k) :
+theorem fiber_count (f : S → ℕ × ℕ) (s : S)
+    {J : Finset (Fin N)} (sp : Marginal X D J) :
     (fiber f s).card * 2^J.card ≤ (blocks X f s J).card * D := by
   let g := fun u => mask J (X u)
   have sub : fiber f s ⊆ univ.filter (fun u => g u ∈ blocks X f s J) :=
@@ -32,12 +35,12 @@ theorem fiber_count (sp : Spread X k D) (f : S → ℕ × ℕ) (s : S)
   apply le_trans (Nat.mul_le_mul_right _ (card_le_card sub))
   rw [← sum_card_fiberwise_eq_card_filter, sum_mul]
   simpa only [sum_const, nsmul_eq_mul] using
-    (sum_le_sum (s := blocks X f s J) (fun i _ => sp J hj i))
+    (sum_le_sum (s := blocks X f s J) (fun i _ => sp i))
 
 def fee (w : ℕ) (n m : ℕ) := if n = 0 then 0 else m + w
 
-theorem rare (sp : Spread X k D) (f : S → ℕ × ℕ) (s : S)
-    {J : Finset (Fin N)} (hj : J.card ≤ k)
+theorem rare (f : S → ℕ × ℕ) (s : S)
+    {J : Finset (Fin N)} (hj : (f s).1 < J.card → Marginal X D J)
     (bad : (blocks X f s J).card * 2^(fee w J.card (f s).1) < 2^J.card) :
     (f s).1 < N ∧ (fiber f s).card * 2^(f s).1 * 2^w ≤ D := by
   have pos : 0 < (blocks X f s J).card := by
@@ -48,24 +51,23 @@ theorem rare (sp : Spread X k D) (f : S → ℕ × ℕ) (s : S)
     simp only [fee,e,ite_true,pow_zero,mul_one] at bad
     exact (Nat.not_lt.mpr pos) bad
   rw [fee, if_neg hj', pow_add] at bad
-  have lt : (f s).1 < N := by
+  have lt : (f s).1 < J.card := by
     apply lt_of_not_ge
     intro hle
-    have b : J.card ≤ N := by simpa using J.card_le_univ
-    have g := Nat.pow_le_pow_right (by decide : 0 < 2) (b.trans hle)
+    have g := Nat.pow_le_pow_right (by decide : 0 < 2) hle
     exact not_le.mpr bad (g.trans ((Nat.le_mul_of_pos_right _ (by positivity : 0 < 2^w)).trans
       (Nat.le_mul_of_pos_left _ pos)))
-  refine ⟨lt,?_⟩
+  refine ⟨lt.trans_le (by simpa using J.card_le_univ),?_⟩
   apply Nat.le_of_mul_le_mul_right _ pos
   calc
     _ = (fiber f s).card * ((blocks X f s J).card * (2^(f s).1 * 2^w)) := by ring
     _ ≤ _ := (Nat.mul_le_mul_left _ bad.le).trans
-      ((fiber_count sp f s hj).trans (le_of_eq (Nat.mul_comm _ _)))
+      ((fiber_count f s (hj lt)).trans (le_of_eq (Nat.mul_comm _ _)))
 
 -- Count bad fibers separately by their price. No entropy axioms or real logarithms.
-theorem choose_good (sp : Spread X k D)
+theorem choose_good (X : S → Word N)
     (f : Z → S → ℕ × ℕ) (J : Z → S → Finset (Fin N))
-    (small : ∀ z s, (J z s).card ≤ k)
+    (small : ∀ z s, (f z s).1 < (J z s).card → Marginal X D (J z s))
     (code : ∀ z s, (f z s).2 < 2^(f z s).1)
     (over : Fintype.card Z * N * 2^d ≤ 2^w)
     (many : D < Fintype.card S * 2^d) :
@@ -88,7 +90,7 @@ theorem choose_good (sp : Spread X k D)
   have sub : (univ : Finset S) ⊆ univ.biUnion (fun z => (range N).biUnion (F z)) := by
     intro s _
     obtain ⟨z,hz⟩ := no s
-    obtain ⟨lt,low⟩ := rare sp (f z) s (small z s) hz
+    obtain ⟨lt,low⟩ := rare (f z) s (small z s) hz
     exact mem_biUnion.mpr ⟨z,mem_univ _,mem_biUnion.mpr ⟨_,mem_range.mpr lt,
       mem_biUnion.mpr ⟨_,mem_filter.mpr ⟨mem_range.mpr (code z s),low⟩,
         mem_filter.mpr ⟨mem_univ _,rfl⟩⟩⟩⟩
@@ -168,10 +170,11 @@ theorem partitionSum (J : Z → Finset (Fin N))
   exact (sum_card_fiberwise_eq_card_filter univ univ p).trans (by simp)
 
 -- Concrete machine theorem for arbitrary coded space-time partitions.
-theorem codedTail (r : ∀ s, Full M (X s) T (a s))
+theorem localTail (r : ∀ s, Full M (X s) T (a s))
     (sound : ∀ y b, Full M y T b → y ∈ A)
-    (sp : Spread X k D) (f : Z → S → ℕ × ℕ)
-    (small : ∀ z s, (part T N (c s) (a s) z).card ≤ k)
+    (f : Z → S → ℕ × ℕ)
+    (small : ∀ z s, (f z s).1 < (part T N (c s) (a s) z).card →
+      Marginal X D (part T N (c s) (a s) z))
     (code : ∀ z s, (f z s).2 < 2^(f z s).1)
     (matchCode : ∀ z s u, f z u = f z s →
       Match T z (c s) (c u) (X s) (X u) (a s) (a u))
@@ -181,7 +184,7 @@ theorem codedTail (r : ∀ s, Full M (X s) T (a s))
     Fintype.card S * 2^d ≤ D := by
   apply le_of_not_gt
   intro many
-  obtain ⟨s,good⟩ := choose_good sp f (fun z u => part T N (c u) (a u) z) small code over many
+  obtain ⟨s,good⟩ := choose_good X f (fun z u => part T N (c u) (a u) z) small code over many
   let J := part T N (c s) (a s)
   let U := fun z => blocks X (f z) s (J z)
   have cover : ∀ j, ∃! z, j ∈ J z := fullPartition (r s) c
@@ -208,5 +211,18 @@ theorem codedTail (r : ∀ s, Full M (X s) T (a s))
   rw [prod_pow_eq_pow_sum,partitionSum J cover,prod_mul_distrib,prod_pow_eq_pow_sum] at pv
   exact (not_le.mpr sparse) (pv.trans
     (Nat.mul_le_mul vol (Nat.pow_le_pow_right (by decide) (budget s))))
+
+theorem codedTail (r : ∀ s, Full M (X s) T (a s))
+    (sound : ∀ y b, Full M y T b → y ∈ A)
+    (sp : Spread X k D) (f : Z → S → ℕ × ℕ)
+    (small : ∀ z s, (part T N (c s) (a s) z).card ≤ k)
+    (code : ∀ z s, (f z s).2 < 2^(f z s).1)
+    (matchCode : ∀ z s u, f z u = f z s →
+      Match T z (c s) (c u) (X s) (X u) (a s) (a u))
+    (over : Fintype.card Z * N * 2^d ≤ 2^w)
+    (budget : ∀ s, ∑ z, fee w (part T N (c s) (a s) z).card (f z s).1 ≤ B)
+    (sparse : A.card * 2^B < 2^N) :
+    Fintype.card S * 2^d ≤ D := by
+  exact localTail r sound f (fun z s _ => sp _ (small z s)) code matchCode over budget sparse
 end
 end Adaptive

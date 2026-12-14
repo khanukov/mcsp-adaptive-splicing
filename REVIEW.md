@@ -1,14 +1,27 @@
-# Priority and scope • 2026-12-14
+# Review of scope and related work
 
-| Work | Model and range | Comparison |
+14 December 2026 · Version 0.3.0
+
+## Assessment
+
+The result is suitable for circulation as a theory preprint with a machine-checked proof. Its strongest candidate contributions are the local use of marginals only for records shorter than their projections, the resulting aligned-row construction, and the explicit lower-tail theorem in a model with independent input and work heads. The combination yields a superlinear bound even for the polylogarithmic threshold (log₂ N)⁷. This parameter regime is particularly informative because the exponential-threshold theorem alone says nothing about it.
+
+The claim is limited to exact recognition with one read-only one-way input and one two-way binary work tape. The binary-order theorem improves the elementary bound of version 0.2.0 by a factor of order n² for fixed positive μ and n log n at S = n⁷. The earlier bound remains available for arbitrary address permutations. The measured quantity is the shortest accepting time on a YES input. Neither a uniform distribution over YES nor a single hard input common to all machines is asserted.
+
+## Comparisons
+
+| Source | Result or method | Relation to this proof |
 |---|---|---|
-| [MMW 2019](https://doi.org/10.1145/3313276.3316396), as used in CHMY Appendix A | Conditional simulation for constructible thresholds assuming P = NP | An N times polynomial in S upper bound is compatible with our result. |
-| [CHMY 2021](https://eccc.weizmann.ac.il/report/2020/103/revision/1/download/), Thm 15 | Separate one-way input, two-sided error, even short oracle queries. For 1/2 < μ′ < μ < 1 excludes time N^(2(μ′−o(1))). | For fixed μ, 1+μ exceeds 2μ. Our argument needs exact acceptance. Their randomized result remains distinct. |
-| [Quantavane announcement](https://quantavane.com/results/new/one-tape-mcsp-lower-bound/), Dec 12, 2026 | Reports nondeterministic N^(1+μ) for every fixed 0 < μ < 1 with input on the sole tape, via crossing sequences. | A separate-input machine can first copy the input and rewind in linear time. A lower bound for that separate-input model thus transfers to loaded tape with compatible alphabet and conventions. Simulating the separate heads in reverse at linear overhead is not supplied. Their reported bound saves a factor of order n³ relative to the verified bound in the loaded model. Only the announcement was assessed. |
-| Present manuscript | Separate input, exact acceptance, shortest witnesses, all fixed 0 < μ < 1 and n⁷ | Source-specific lower tail through local chunk records, using a Horner circuit over a binary extension field. |
+| [Cheraghchi, Hirahara, Myrisiotis and Yoshida, STACS 2021](https://doi.org/10.4230/LIPIcs.STACS.2021.23), Theorem 16 | Separate one-way input. Excludes randomized two-sided-error time N^(2(μ′−o(1))) for 1/2 < μ′ < μ < 1 with short oracle queries. | The exponent 1+μ is larger than 2μ for every fixed μ < 1. The new proof is for exact acceptance. Their error and oracle guarantees are separate strengths. |
+| [CHMY full version](https://eccc.weizmann.ac.il/report/2020/103/revision/1/download/), Lemma 19 and Theorem 31 | Decomposition into read-once branching programs and a local k-wise independent generator. Corollary 39 uses a generator fooling all components with sufficiently small error. | Here donors match one local record each. Their projections can be combined into distinct accepted inputs. Only records with price below projection size need a marginal bound. |
+| [Quantavane announcement, 12 December 2026](https://quantavane.com/results/new/one-tape-mcsp-lower-bound/) | Reports N^(1+μ) for nondeterministic machines with the input initially on the sole tape, for each μ in (0,1). Circuit inputs remain hypotheses in the described Lean checks. | The reported numerical bound saves a logarithmic factor. A lower bound in the loaded-tape model by itself does not imply a bound with an additional independently moving input head. We assessed the announcement alone. |
+| [One-Tape Threshold Transfer, rStation](https://rstation.ai/problems/p_vs_np/papers/2), Theorem 3.1 | Tradeoff between time and the size of the YES image of an exact deterministic materializer. | This is a reduction problem. Our quantifiers are over nondeterministic recognizers of MCSP at one threshold. |
+| [McKay, Murray and Williams, STOC 2019](https://doi.org/10.1145/3313276.3316396), as discussed in CHMY Appendix A | Hardness magnification relates certain lower bounds at small thresholds to major separations. | Our exponent 1+μ approaches one as μ approaches zero. We do not obtain the required threshold-independent exponent gap. |
 
-The [STACS version](https://doi.org/10.4230/LIPIcs.STACS.2021.23) specifies the separate input on pp. 8–9 and gives the quantitative statement as Theorem 16. Lemma 20 recalls Viola’s sum of read-once branching programs. In contrast, a single tuple in the present argument yields an injective product of local choices inside the accepted set. Fast-seed counting uses the unconditional marginal bound for each fixed record. It does not require fooling a branching program.
+## What to review independently
 
-CHMY's rectangle approach and limited independence are relevant predecessors. Here a chunk can span many visits. A donor only shares one local record, so projection sizes are estimated marginally. Recording the symbol at a port handles repeated observations of an unconsumed bit. Interpolation, matrix tabulation, linear rank and the parity dimension bound are established ingredients. Priority for the particular contraction and for the combined theorem remains open. A search of indexed material cannot certify priority.
-
-Before submission, obtain the competing manuscript, compare the full-version CHMY Lemma 19 and Theorem 31 in detail, and seek independent review of the compatibility proof and fixed-seed gate accounting. The model and quantitative tradeoff justify circulating a theory preprint for review. No randomized lower bound, general machine lower bound or P versus NP separation is claimed.
+1. Check that the target model matches the intended theorem. The work tape is semi-infinite with reflection, and the input sees a persistent end marker. No simulation of a different machine convention is part of the proof.
+2. Check the handling of stalled observations at task changes, the agreement of the consumed sets, and the independence of choices of donors. In particular a record includes the current input symbol.
+3. Check the counting order. The probability bound refers to an unconditioned fixed projection. The set of fast seeds may depend on the machine. Rarity is summed by color and code length.
+4. Check the distinction between uniformity on K rows and full KP-wise independence, and between fixed-seed wiring and a circuit taking the seed as input. The historical bilinear-rank and sharpness proposals are not used.
+5. Compare any full competing manuscript when available. An indexed search and a formal proof cannot establish historical priority, peer review or journal acceptance.
